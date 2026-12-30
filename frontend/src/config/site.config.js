@@ -6,10 +6,8 @@
 export const siteConfig = {
   name: 'KiboCode',
   whatsapp: {
-    // TEMPORAL desde el 30 de diciembre de 2026. El habitual es el de WhatsApp
-    // Business: '573023328465', '+57 302 332 8465'.
-    number: '573126886357',
-    display: '+57 312 688 6357',
+    number: '573023328465', // +57 302 332 8465 — WhatsApp Business
+    display: '+57 302 332 8465',
   },
   contactEmail: 'contacto@kibocode.lat',
 
