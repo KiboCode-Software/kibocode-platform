@@ -27,7 +27,32 @@ export function buildStructuredData(page) {
     graph.push(
       serviceNode(page, service),
       faq(page, service.questions),
-      breadcrumb(page, service.title, content),
+      breadcrumb(page, service.title, content, {
+        name: content.servicePage.crumb,
+        key: 'servicios',
+      }),
+    );
+  }
+
+  if (page.type === 'services') {
+    graph.push(
+      itemList(page, content.services),
+      breadcrumb(page, content.servicePage.crumb, content),
+    );
+  }
+
+  if (page.type === 'guides') {
+    graph.push(
+      itemList(page, content.guides),
+      breadcrumb(page, content.guidesPage.crumb, content),
+    );
+  }
+
+  if (page.type === 'guide') {
+    const guide = content.guides.find((item) => item.key === page.key);
+    graph.push(
+      article(page, guide),
+      breadcrumb(page, guide.title, content, { name: content.guidesPage.crumb, key: 'guias' }),
     );
   }
 
@@ -57,7 +82,8 @@ function organization(content) {
     address: { '@type': 'PostalAddress', addressCountry: 'CO' },
     areaServed: seo.areaServed,
     knowsLanguage: ['es', 'en'],
-    makesOffer: content.services.map((service) => ({
+    sameAs: ['https://github.com/KiboCode-Software'],
+    makesOffer: content.services.filter((service) => !service.parent).map((service) => ({
       '@type': 'Offer',
       itemOffered: {
         '@type': 'Service',
@@ -146,13 +172,47 @@ function faq(page, items) {
   };
 }
 
-function breadcrumb(page, name, content) {
-  const home = absolute(pathFor('home', page.lang));
+function article(page, guide) {
+  return {
+    '@type': 'Article',
+    '@id': `${absolute(page.path)}#articulo`,
+    headline: guide.title,
+    description: page.description,
+    image: absolute(page.image.url),
+    inLanguage: LANGUAGES[page.lang].htmlLang,
+    datePublished: contentUpdated,
+    dateModified: contentUpdated,
+    author: { '@id': ORGANIZATION },
+    publisher: { '@id': ORGANIZATION },
+    mainEntityOfPage: { '@id': `${absolute(page.path)}#pagina` },
+  };
+}
+
+function itemList(page, items) {
+  return {
+    '@type': 'ItemList',
+    '@id': `${absolute(page.path)}#lista`,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.title,
+      url: absolute(pathFor(item.key, page.lang)),
+    })),
+  };
+}
+
+/** `section` es la página intermedia, cuando la hay. */
+function breadcrumb(page, name, content, section) {
+  const trail = [{ name: content.uiContent.home, path: pathFor('home', page.lang) }];
+  if (section) trail.push({ name: section.name, path: pathFor(section.key, page.lang) });
+  trail.push({ name, path: page.path });
   return {
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: content.uiContent.home, item: home },
-      { '@type': 'ListItem', position: 2, name, item: absolute(page.path) },
-    ],
+    itemListElement: trail.map((step, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: step.name,
+      item: absolute(step.path),
+    })),
   };
 }

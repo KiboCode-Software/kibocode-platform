@@ -92,7 +92,7 @@ function withHead(template, page) {
     `<link rel="alternate" hreflang="x-default" href="${absolute(siblings.find((otra) => otra.lang === 'es').path)}">`,
 
     /* Open Graph: WhatsApp, LinkedIn, Facebook */
-    meta('property', 'og:type', 'website'),
+    meta('property', 'og:type', page.type === 'guide' ? 'article' : 'website'),
     meta('property', 'og:site_name', seo.siteName),
     meta('property', 'og:locale', ogLocale),
     ...siblings

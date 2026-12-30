@@ -267,6 +267,7 @@ export const services = [
   },
   {
     key: 'mantenimiento',
+    related: ['soporte', 'pereira', 'medida'],
     title: 'Mantenimiento de computadores',
     /* Servicio presencial, igual que `soporte`. `cities` limita la zona en los datos para
        buscadores; `area` es lo que lee el visitante. */
@@ -329,6 +330,7 @@ export const services = [
   },
   {
     key: 'soporte',
+    related: ['mantenimiento', 'pereira', 'medida'],
     title: 'Soporte técnico mensual para empresas',
     area: 'Solo en Pereira y Dosquebradas',
     cities: ['Pereira', 'Dosquebradas'],
@@ -386,6 +388,146 @@ export const services = [
         'Hola KiboCode, quiero información del soporte técnico mensual. Mi empresa está en (Pereira o Dosquebradas) y el número de equipos es: ',
     },
   },
+  /* Con `parent`: tienen página propia, pero no salen en la portada. */
+  {
+    key: 'tiendas',
+    parent: 'web',
+    title: 'Tiendas en línea',
+    summary: 'Tu catálogo, tus pagos y tus pedidos en una tienda propia.',
+    seo: {
+      title: 'Creación de tiendas en línea en Colombia | KiboCode',
+      description:
+        'Creamos tiendas en línea con catálogo, carrito y pagos por Wompi, Bold, Mercado Pago o PayU, para que vendas sin tomar cada pedido por mensaje.',
+    },
+    lead:
+      'Creamos una tienda donde tus clientes eligen, pagan y dejan el pedido listo, sin que tengas que atender cada venta por chat.',
+    includes: [
+      'Catálogo con categorías, fotos, tallas o variantes',
+      'Carrito y pagos con Wompi, Bold, Mercado Pago o PayU',
+      'Panel para cambiar productos, precios y existencias',
+      'Pedidos organizados y avisos de cada venta',
+    ],
+    fits: [
+      'Vendes por Instagram o WhatsApp y ya no alcanzas a responder.',
+      'Repites precios, tallas y formas de pago en cada conversación.',
+      'Quieres vender también cuando el negocio está cerrado.',
+    ],
+    notFits:
+      'Si tienes pocos productos o apenas empiezas, un enlace de pago y un buen catálogo de WhatsApp pueden bastarte por ahora.',
+    questions: [
+      {
+        question: '¿Qué pasarela de pago me conviene?',
+        answer:
+          'Depende de los medios de pago que usen tus clientes, de la comisión y de lo que tarde en llegarte el dinero. Trabajamos con Wompi, Bold, Mercado Pago y PayU, y comparamos contigo antes de decidir.',
+      },
+      {
+        question: '¿Puedo manejar la tienda yo mismo?',
+        answer:
+          'Sí. Cambias productos, precios y existencias desde un panel, y te enseñamos a usarlo antes de publicar.',
+      },
+      {
+        question: '¿Se puede conectar con mi inventario?',
+        answer:
+          'Sí, cuando tu sistema permite conectarse. Lo revisamos en el diagnóstico y, si no es posible, te proponemos una alternativa.',
+      },
+    ],
+  },
+  {
+    key: 'seo',
+    parent: 'web',
+    includesTitle: 'Qué hacemos',
+    title: 'Posicionamiento en Google (SEO)',
+    summary: 'Para que tu negocio aparezca cuando alguien busca lo que vendes.',
+    seo: {
+      title: 'Posicionamiento en Google (SEO) para negocios | KiboCode',
+      description:
+        'Mejoramos la estructura, los textos y la velocidad de tu web, y tu ficha de Google Maps, para que te encuentre quien ya busca lo que ofreces.',
+    },
+    lead:
+      'Trabajamos tu web y tu ficha de Google para que te encuentre quien ya está buscando lo que ofreces.',
+    includes: [
+      'Revisión técnica: indexación, velocidad y versión para celular',
+      'Páginas y textos para las búsquedas que te interesan',
+      'Ficha de tu negocio en Google Maps, completa y al día',
+      'Medición con Google Search Console',
+    ],
+    fits: [
+      'Buscas lo que vendes y solo aparece tu competencia.',
+      'Tu web está publicada, pero casi nadie llega a ella.',
+      'Dependes de pagar anuncios para que te encuentren.',
+    ],
+    notFits:
+      'Si necesitas ventas esta misma semana, los anuncios son más rápidos. El SEO tarda meses en notarse, aunque no se apaga al dejar de pagar.',
+    questions: [
+      {
+        question: '¿Cuánto tarda en notarse?',
+        answer:
+          'Suele tomar meses, y depende de tu competencia y del estado de tu web. Por eso medimos desde el principio qué búsquedas te muestran y cuáles traen visitas.',
+      },
+      {
+        question: '¿Garantizan el primer lugar?',
+        answer:
+          'No, y conviene desconfiar de quien lo prometa: la posición la decide Google. Te mostramos el trabajo hecho y los datos de cada búsqueda.',
+      },
+      {
+        question: '¿Sirve para una web que hizo otra persona?',
+        answer:
+          'Sí, si tenemos acceso para editarla. Primero revisamos cómo está y te decimos si conviene mejorarla o rehacerla.',
+      },
+    ],
+  },
+  {
+    key: 'pereira',
+    parent: 'medida',
+    related: ['mantenimiento', 'soporte', 'medida'],
+    title: 'Desarrollo de software en Pereira y Dosquebradas',
+    summary: 'Software, páginas web y soporte técnico para negocios del Eje Cafetero.',
+    cities: ['Pereira', 'Dosquebradas'],
+    seo: {
+      title: 'Desarrollo de software en Pereira y Dosquebradas | KiboCode',
+      description:
+        'Software a medida, páginas web, apps y chatbots para empresas de Pereira y Dosquebradas, con mantenimiento y soporte de computadores en persona.',
+    },
+    lead:
+      'Desarrollamos software y páginas web para negocios de Pereira y Dosquebradas, y aquí además cuidamos los computadores en los que los usas.',
+    groups: [
+      {
+        title: 'En persona, solo aquí',
+        note: 'Servicios que no prestamos en otras ciudades.',
+        items: [
+          'Mantenimiento preventivo y correctivo de computadores',
+          'Soporte técnico mensual para empresas',
+        ],
+      },
+      {
+        title: 'Desarrollo, en remoto',
+        note: 'Con avances en línea que revisas cada semana.',
+        items: [
+          'Software a medida y sistemas de gestión',
+          'Páginas web, tiendas en línea y posicionamiento en Google',
+          'Aplicaciones Android y de escritorio',
+          'Chatbots y automatización de procesos',
+        ],
+      },
+    ],
+    questions: [
+      {
+        question: '¿Qué gana mi empresa con un proveedor que cubre las dos cosas?',
+        answer:
+          'Un solo contacto. Si algo falla, no tienes que averiguar si es el programa o el computador antes de saber a quién llamar.',
+      },
+      {
+        question: '¿Trabajan con negocios pequeños?',
+        answer:
+          'Sí. Empezamos por la parte que más te ayuda y ampliamos después. Si no necesitas software, también te lo decimos.',
+      },
+      {
+        question: '¿Atienden en otras ciudades del Eje Cafetero?',
+        answer:
+          'El software y las páginas web los hacemos en remoto para cualquier ciudad. El mantenimiento y el soporte en persona son solo para Pereira y Dosquebradas.',
+      },
+    ],
+  },
 ];
 
 export const servicePage = {
@@ -397,4 +539,15 @@ export const servicePage = {
   questionsTitle: 'Preguntas sobre este servicio',
   otherTitle: 'Otros servicios',
   readMore: 'Ver este servicio',
+};
+
+/** Índice de servicios. */
+export const servicesPage = {
+  title: 'Servicios de software, web y soporte',
+  subtitle: 'Elige por dónde empezar. Si no lo tienes claro, cuéntanos el problema y lo vemos contigo.',
+  seo: {
+    title: 'Servicios de software, web, apps y chatbots | KiboCode',
+    description:
+      'Todos nuestros servicios: software a medida, páginas web, tiendas, apps Android, chatbots, automatización, sistemas de gestión y soporte técnico.',
+  },
 };

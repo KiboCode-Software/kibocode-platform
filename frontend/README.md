@@ -66,7 +66,12 @@ genera `robots.txt` y `sitemap.xml`. Al cambiar el contenido público, actualiza
 4. Imagen para redes de 1200×630 en `public/og/<key>.jpg`.
 
 Un servicio nuevo sigue los pasos 1 y 2 (`type: 'service'`,
-`services.content.js`) y necesita su dibujo en `components/site/ServiceArt.jsx`.
+`services.content.js`) y necesita su dibujo en `components/site/ServiceArt.jsx`
+y su imagen para redes en `public/og/servicio-<key>.jpg`. Con `parent` tiene
+página propia, pero no sale en la portada.
+
+Una guía (`type: 'guide'`, `guides.content.js`) existe solo en español y usa la
+imagen del servicio que indica en `service`.
 
 Solo hechos que se puedan comprobar, y ninguna captura con datos reales.
 
@@ -80,7 +85,8 @@ navegador React hidrata ese mismo marcado.
 > dentro de un efecto. `npm run build:client-only` compila sin pre-render si
 > hiciera falta descartarlo al depurar.
 
-El dominio de producción es **kibocode.lat**, definido en `seo.config.js`
+El dominio de producción es **www.kibocode.lat** (Vercel redirige allí la
+versión sin `www`), definido en `seo.config.js`
 (`siteUrl`). De ahí salen la URL canónica, las etiquetas Open Graph y el
 sitemap, así que cambiarlo en ese único sitio actualiza todo.
 
@@ -102,6 +108,8 @@ El isotipo es `public/logo-mark.svg` (lo usa `ui/Logo.jsx`); `logo.svg` y
 | `/` y `/en` | Portada |
 | `/proyectos/…` y `/en/projects/…` | Caso de un proyecto |
 | `/servicios/…` y `/en/services/…` | Página de un servicio |
+| `/servicios` y `/en/services` | Índice de servicios |
+| `/guias` y `/guias/…` | Guías, solo en español |
 | `/privacidad` y `/en/privacy` | Aviso de privacidad |
 | `/plataforma` | Plataforma interna (no enlazada desde la landing) |
 | cualquier otra | Página 404 (`404.html`) |

@@ -5,7 +5,10 @@
  * structure and every factual claim.
  */
 export { projects, projectPage } from './projects.content.js';
-export { services, servicePage } from './services.content.js';
+export { services, servicePage, servicesPage } from './services.content.js';
+
+/* Las guías son solo en español (ver ../guides.content.js). */
+export const guides = [];
 
 export const navLinks = [
   { label: 'Projects', href: '#projects' },
@@ -37,6 +40,7 @@ export const footerContent = {
   tagline: 'Custom software for companies. Based in Colombia, working remotely with any country.',
   projects: 'Projects',
   services: 'Services',
+  allServices: 'All services',
   contact: 'Contact',
   privacy: 'Privacy Notice',
   responsible: 'Responsible',

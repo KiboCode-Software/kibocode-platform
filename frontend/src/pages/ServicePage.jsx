@@ -1,6 +1,7 @@
 import { SiteLayout } from '../components/site/SiteLayout.jsx';
 import { Breadcrumb } from '../components/site/Breadcrumb.jsx';
 import { ContactBand } from '../components/site/ContactBand.jsx';
+import { GuideList } from '../components/site/GuideList.jsx';
 import { Questions } from '../components/site/Questions.jsx';
 import { ServiceArt } from '../components/site/ServiceArt.jsx';
 import { Shot } from '../components/site/Shot.jsx';
@@ -20,7 +21,8 @@ export function ServicePage({ serviceKey }) {
   const {
     services,
     servicePage,
-    servicesContent,
+    guides,
+    guidesPage,
     projects,
     projectPage,
     contactContent,
@@ -29,14 +31,12 @@ export function ServicePage({ serviceKey }) {
   const { language, config } = useLanguage();
   const service = services.find((item) => item.key === serviceKey);
   const groups = service.groups ?? [
-    { title: servicePage.includesTitle, items: service.includes },
+    { title: service.includesTitle ?? servicePage.includesTitle, items: service.includes },
     { title: servicePage.fitsTitle, items: service.fits },
   ];
   const project = projects.find((item) => item.key === service.project);
-  /* Los tres siguientes de la lista, dando la vuelta al llegar al final. El pie
-     de página ya enlaza todos. */
-  const position = services.indexOf(service);
-  const others = [1, 2, 3].map((step) => services[(position + step) % services.length]);
+  const others = related(service, services);
+  const serviceGuides = guides.filter((guide) => guide.service === serviceKey);
 
   return (
     <SiteLayout contact={service.contact}>
@@ -44,7 +44,7 @@ export function ServicePage({ serviceKey }) {
         <Wrap className="pb-16 pt-6 md:pb-24">
           <Breadcrumb
             section={servicePage.crumb}
-            anchor={servicesContent.id}
+            href={pathFor('servicios', language)}
             current={service.title}
           />
           <div className="mt-6 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
@@ -133,9 +133,41 @@ export function ServicePage({ serviceKey }) {
         </Wrap>
       </section>
 
+      {serviceGuides.length > 0 && (
+        <section className="border-t border-rule py-20">
+          <Wrap>
+            <h2 className="display mb-8 text-3xl font-semibold text-type">
+              {guidesPage.relatedTitle}
+            </h2>
+            <GuideList items={serviceGuides} />
+          </Wrap>
+        </section>
+      )}
+
       <ContactBand contact={service.contact} />
     </SiteLayout>
   );
+}
+
+/**
+ * Tres servicios para seguir: primero los de la misma familia (sus hijos, su
+ * padre y sus hermanos) y después los siguientes de la lista. Un servicio
+ * puede fijarlos en `related`, como hacen los de Pereira y Dosquebradas.
+ */
+function related(service, services) {
+  if (service.related) {
+    return service.related.map((key) => services.find((item) => item.key === key));
+  }
+
+  const family = service.parent ?? service.key;
+  const position = services.indexOf(service);
+  const following = services.slice(position + 1).concat(services.slice(0, position));
+  const isFamily = (item) => item.key === family || item.parent === family;
+
+  return [
+    ...following.filter(isFamily),
+    ...following.filter((item) => !isFamily(item) && !item.parent),
+  ].slice(0, 3);
 }
 
 function List({ title, items, note }) {

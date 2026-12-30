@@ -16,6 +16,9 @@ const PALE = '#efe7fc';
 const ART = {
   medida: { background: VIOLET, Drawing: Fitting },
   web: { background: '#dccbfa', Drawing: Storefront },
+  tiendas: { background: '#dccbfa', Drawing: Storefront },
+  seo: { background: NIGHT, Drawing: SearchResults },
+  pereira: { background: BRAND, Drawing: TwoCities },
   apps: { background: BRAND, Drawing: TwoScreens },
   chatbots: { background: NIGHT, Drawing: Conversation },
   automatizacion: { background: NIGHT, Drawing: Flow },
@@ -319,6 +322,68 @@ function Calendar() {
           </g>
         );
       })}
+    </>
+  );
+}
+
+/** Posicionamiento: la búsqueda, los resultados y el mapa con el negocio. */
+function SearchResults() {
+  return (
+    <>
+      <rect x="112" y="48" width="416" height="44" rx="22" fill="#fff" />
+      <circle cx="140" cy="68" r="8" fill="none" stroke={VIOLET} strokeWidth="4" />
+      <path d="m146 74 7 7" stroke={VIOLET} strokeWidth="4" strokeLinecap="round" />
+      <rect x="168" y="65" width="150" height="10" rx="5" fill={NIGHT} />
+
+      <g className="arte-producto">
+        <rect x="112" y="108" width="250" height="76" rx="12" fill="#fff" />
+        <rect x="130" y="126" width="140" height="10" rx="5" fill={VIOLET} />
+        <rect x="130" y="146" width="206" height="7" rx="3.5" fill={LIGHT} />
+        <rect x="130" y="161" width="170" height="7" rx="3.5" fill={LIGHT} />
+      </g>
+      <rect x="112" y="198" width="250" height="76" rx="12" fill={PALE} />
+      <rect x="130" y="216" width="112" height="10" rx="5" fill={BRAND} />
+      <rect x="130" y="236" width="190" height="7" rx="3.5" fill={LIGHT} />
+      <rect x="130" y="251" width="150" height="7" rx="3.5" fill={LIGHT} />
+
+      <Map x={378} y={108} width={150} height={166} />
+      <Pin x={453} y={196} />
+    </>
+  );
+}
+
+/** Pereira y Dosquebradas: dos puntos vecinos en el mismo mapa. */
+function TwoCities() {
+  return (
+    <>
+      <rect x="104" y="46" width="432" height="232" rx="16" fill="#fff" />
+      <path d="M104 206c80-34 120 22 206-8s120-86 226-60" fill="none" stroke={LIGHT} strokeWidth="16" />
+      <path d="M200 46c10 76-30 140 6 232M396 46c-28 80 26 130-8 232M104 108c120 26 260-20 432 14" fill="none" stroke={PALE} strokeWidth="10" />
+      <path d="M262 204c36-54 84-66 128-72" fill="none" stroke={VIOLET} strokeWidth="4" strokeDasharray="3 11" strokeLinecap="round" />
+      <Pin x={256} y={208} />
+      <Pin x={394} y={134} />
+    </>
+  );
+}
+
+function Map({ x, y, width, height }) {
+  return (
+    <>
+      <rect x={x} y={y} width={width} height={height} rx="12" fill="#fff" />
+      <path
+        d={`M${x} ${y + 48}l${width} 30M${x + 44} ${y}l24 ${height}M${x} ${y + 124}l${width}-22`}
+        stroke={PALE}
+        strokeWidth="9"
+      />
+    </>
+  );
+}
+
+function Pin({ x, y }) {
+  return (
+    <>
+      <path d={`M${x} ${y}c-26-30-34-42-34-56a34 34 0 0 1 68 0c0 14-8 26-34 56z`} fill={VIOLET} />
+      <circle cx={x} cy={y - 56} r="12" fill="#fff" />
     </>
   );
 }

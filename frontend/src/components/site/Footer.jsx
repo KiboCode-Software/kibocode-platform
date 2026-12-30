@@ -9,7 +9,8 @@ import { useContent, useLanguage } from '../../i18n/LanguageContext.jsx';
  * responde por la empresa: es lo que busca quien aún está decidiendo.
  */
 export function Footer() {
-  const { footerContent, projects, services, contactContent, uiContent } = useContent();
+  const { footerContent, projects, services, guides, guidesPage, contactContent, uiContent } =
+    useContent();
   const { language, config } = useLanguage();
   const { legal } = siteConfig;
 
@@ -29,14 +30,20 @@ export function Footer() {
               {project.name}
             </FooterLink>
           ))}
+          {guides.length > 0 && (
+            <FooterLink href={pathFor('guias', language)}>{guidesPage.title}</FooterLink>
+          )}
         </Column>
 
         <Column title={footerContent.services}>
-          {services.map((service) => (
+          {services
+            .filter((service) => !service.parent)
+            .map((service) => (
             <FooterLink key={service.key} href={pathFor(service.key, language)}>
               {service.title}
             </FooterLink>
           ))}
+          <FooterLink href={pathFor('servicios', language)}>{footerContent.allServices}</FooterLink>
         </Column>
 
         <Column title={footerContent.contact}>

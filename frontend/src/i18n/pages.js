@@ -92,6 +92,64 @@ export const PAGES = [
       en: '/en/services/it-support-pereira-dosquebradas',
     },
   },
+  {
+    key: 'servicios',
+    type: 'services',
+    paths: { es: '/servicios', en: '/en/services' },
+  },
+  {
+    key: 'tiendas',
+    type: 'service',
+    paths: { es: '/servicios/tiendas-en-linea', en: '/en/services/online-stores' },
+  },
+  {
+    key: 'seo',
+    type: 'service',
+    paths: { es: '/servicios/posicionamiento-en-google', en: '/en/services/google-ranking-seo' },
+  },
+  {
+    key: 'pereira',
+    type: 'service',
+    paths: { es: '/servicios/desarrollo-de-software-pereira', en: '/en/services/software-development-pereira' },
+  },
+
+  /* Las guías solo existen en español: una página puede no tener todos los
+     idiomas, y entonces `pathFor` devuelve undefined en los que faltan. */
+  {
+    key: 'guias',
+    type: 'guides',
+    paths: { es: '/guias' },
+  },
+  {
+    key: 'guia-precio-web',
+    type: 'guide',
+    paths: { es: '/guias/cuanto-cuesta-una-pagina-web-en-colombia' },
+  },
+  {
+    key: 'guia-pagos',
+    type: 'guide',
+    paths: { es: '/guias/como-recibir-pagos-en-linea-en-colombia' },
+  },
+  {
+    key: 'guia-chatbot',
+    type: 'guide',
+    paths: { es: '/guias/como-poner-un-chatbot-en-whatsapp' },
+  },
+  {
+    key: 'guia-medida',
+    type: 'guide',
+    paths: { es: '/guias/software-a-medida-o-programa-comercial' },
+  },
+  {
+    key: 'guia-excel',
+    type: 'guide',
+    paths: { es: '/guias/cuando-dejar-excel-y-pasar-a-un-sistema' },
+  },
+  {
+    key: 'guia-mantenimiento',
+    type: 'guide',
+    paths: { es: '/guias/cada-cuanto-hacer-mantenimiento-a-un-computador' },
+  },
 
   { key: 'privacy', type: 'privacy', paths: { es: '/privacidad', en: '/en/privacy' } },
 ];

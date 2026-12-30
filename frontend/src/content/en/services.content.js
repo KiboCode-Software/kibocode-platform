@@ -261,6 +261,7 @@ export const services = [
   },
   {
     key: 'mantenimiento',
+    related: ['soporte', 'pereira', 'medida'],
     title: 'Computer maintenance',
     area: 'Only in Pereira and Dosquebradas, Colombia',
     cities: ['Pereira', 'Dosquebradas'],
@@ -320,6 +321,7 @@ export const services = [
   },
   {
     key: 'soporte',
+    related: ['mantenimiento', 'pereira', 'medida'],
     title: 'Monthly IT support for companies',
     area: 'Only in Pereira and Dosquebradas, Colombia',
     cities: ['Pereira', 'Dosquebradas'],
@@ -376,6 +378,146 @@ export const services = [
         'Hi KiboCode, I would like information about monthly IT support. My company is in (Pereira or Dosquebradas) and the number of computers is: ',
     },
   },
+  /* Con `parent`: tienen página propia, pero no salen en la portada. */
+  {
+    key: 'tiendas',
+    parent: 'web',
+    title: 'Online stores',
+    summary: 'Your catalogue, payments and orders in a store of your own.',
+    seo: {
+      title: 'Online store development in Colombia | KiboCode',
+      description:
+        'We build online stores with catalogue, cart and payments through Wompi, Bold, Mercado Pago or PayU, so you can sell without taking orders by chat.',
+    },
+    lead:
+      'We build a store where your customers choose, pay and leave the order ready, without you handling every sale by chat.',
+    includes: [
+      'Catalogue with categories, photos, sizes or variants',
+      'Cart and payments with Wompi, Bold, Mercado Pago or PayU',
+      'A panel to change products, prices and stock',
+      'Organised orders and a notice for every sale',
+    ],
+    fits: [
+      'You sell on Instagram or WhatsApp and can no longer keep up with replies.',
+      'You repeat prices, sizes and payment methods in every conversation.',
+      'You want to sell when the business is closed too.',
+    ],
+    notFits:
+      'If you have few products or are just starting, a payment link and a good WhatsApp catalogue may be enough for now.',
+    questions: [
+      {
+        question: 'Which payment gateway suits me?',
+        answer:
+          'It depends on the payment methods your customers use, the fee and how long the money takes to reach you. We work with Wompi, Bold, Mercado Pago and PayU, and compare them with you before deciding.',
+      },
+      {
+        question: 'Can I run the store myself?',
+        answer:
+          'Yes. You change products, prices and stock from a panel, and we show you how to use it before going live.',
+      },
+      {
+        question: 'Can it be connected to my inventory?',
+        answer:
+          'Yes, when your system allows connections. We check it at the assessment and, if it is not possible, suggest an alternative.',
+      },
+    ],
+  },
+  {
+    key: 'seo',
+    parent: 'web',
+    includesTitle: 'What we do',
+    title: 'Google ranking (SEO)',
+    summary: 'So your business shows up when someone searches for what you sell.',
+    seo: {
+      title: 'Google ranking (SEO) for businesses | KiboCode',
+      description:
+        'We improve your website’s structure, copy and speed, and your Google Maps listing, so people already searching for what you offer can find you.',
+    },
+    lead:
+      'We work on your website and your Google listing so that people already searching for what you offer can find you.',
+    includes: [
+      'Technical review: indexing, speed and mobile version',
+      'Pages and copy for the searches that matter to you',
+      'Your Google Maps listing, complete and up to date',
+      'Measurement with Google Search Console',
+    ],
+    fits: [
+      'You search for what you sell and only your competitors appear.',
+      'Your website is live but hardly anyone reaches it.',
+      'You depend on paid ads to be found.',
+    ],
+    notFits:
+      'If you need sales this very week, ads are faster. SEO takes months to show, although it does not switch off when you stop paying.',
+    questions: [
+      {
+        question: 'How long until I notice it?',
+        answer:
+          'It usually takes months, and depends on your competition and the state of your website. That is why we measure from the start which searches show you and which bring visits.',
+      },
+      {
+        question: 'Do you guarantee first place?',
+        answer:
+          'No, and be wary of anyone who promises it: Google decides the ranking. We show you the work done and the data for each search.',
+      },
+      {
+        question: 'Does it work for a website someone else built?',
+        answer:
+          'Yes, if we have access to edit it. We first check its condition and tell you whether to improve or rebuild it.',
+      },
+    ],
+  },
+  {
+    key: 'pereira',
+    parent: 'medida',
+    related: ['mantenimiento', 'soporte', 'medida'],
+    title: 'Software development in Pereira and Dosquebradas',
+    summary: 'Software, websites and IT support for businesses in Colombia’s Coffee Region.',
+    cities: ['Pereira', 'Dosquebradas'],
+    seo: {
+      title: 'Software development in Pereira, Colombia | KiboCode',
+      description:
+        'Custom software, websites, apps and chatbots for companies in Pereira and Dosquebradas, Colombia, with in-person computer maintenance and support.',
+    },
+    lead:
+      'We develop software and websites for businesses in Pereira and Dosquebradas, and here we also look after the computers you use them on.',
+    groups: [
+      {
+        title: 'In person, only here',
+        note: 'Services we do not provide in other cities.',
+        items: [
+          'Preventive and corrective computer maintenance',
+          'Monthly IT support for companies',
+        ],
+      },
+      {
+        title: 'Development, remotely',
+        note: 'With progress you review online every week.',
+        items: [
+          'Custom software and management systems',
+          'Websites, online stores and Google ranking',
+          'Android and desktop apps',
+          'Chatbots and process automation',
+        ],
+      },
+    ],
+    questions: [
+      {
+        question: 'What does my company gain from one provider for both?',
+        answer:
+          'A single contact. If something fails, you do not have to work out whether it is the program or the computer before knowing who to call.',
+      },
+      {
+        question: 'Do you work with small businesses?',
+        answer:
+          'Yes. We start with the part that helps you most and expand later. If you do not need software, we tell you that too.',
+      },
+      {
+        question: 'Do you cover other cities in the Coffee Region?',
+        answer:
+          'We build software and websites remotely for any city. In-person maintenance and support are only for Pereira and Dosquebradas.',
+      },
+    ],
+  },
 ];
 
 export const servicePage = {
@@ -387,4 +529,15 @@ export const servicePage = {
   questionsTitle: 'Questions about this service',
   otherTitle: 'Other services',
   readMore: 'View this service',
+};
+
+/** Índice de servicios. */
+export const servicesPage = {
+  title: 'Software, web and support services',
+  subtitle: 'Choose where to start. If you are not sure, tell us the problem and we will look at it with you.',
+  seo: {
+    title: 'Software, web, app and chatbot services | KiboCode',
+    description:
+      'All our services: custom software, websites, online stores, Android apps, chatbots, automation, management systems and IT support in Colombia.',
+  },
 };

@@ -6,6 +6,9 @@ import { LandingPage } from './pages/LandingPage.jsx';
 import { PrivacyPage } from './pages/PrivacyPage.jsx';
 import { ProjectPage } from './pages/ProjectPage.jsx';
 import { ServicePage } from './pages/ServicePage.jsx';
+import { ServicesPage } from './pages/ServicesPage.jsx';
+import { GuidePage } from './pages/GuidePage.jsx';
+import { GuidesPage } from './pages/GuidesPage.jsx';
 import { NotFoundPage } from './pages/NotFoundPage.jsx';
 import { routes } from './config/site.config.js';
 import { LanguageProvider } from './i18n/LanguageContext.jsx';
@@ -48,6 +51,12 @@ function Page({ page }) {
       return <ProjectPage projectKey={page.key} />;
     case 'service':
       return <ServicePage serviceKey={page.key} />;
+    case 'services':
+      return <ServicesPage />;
+    case 'guides':
+      return <GuidesPage />;
+    case 'guide':
+      return <GuidePage guideKey={page.key} />;
     case 'privacy':
       return <PrivacyPage />;
     default:

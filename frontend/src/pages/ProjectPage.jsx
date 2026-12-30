@@ -11,7 +11,7 @@ import { useContent, useLanguage } from '../i18n/LanguageContext.jsx';
 /** Caso de un proyecto: qué problema había, qué construimos y cómo se ve. */
 export function ProjectPage({ projectKey }) {
   const { projects, projectPage, projectsContent } = useContent();
-  const { language } = useLanguage();
+  const { language, config } = useLanguage();
   const project = projects.find((item) => item.key === projectKey);
   const others = projects.filter((item) => item.key !== projectKey);
   const [cover, ...gallery] = project.shots;
@@ -22,7 +22,7 @@ export function ProjectPage({ projectKey }) {
         <Wrap className="pb-14 pt-6 md:pb-20">
           <Breadcrumb
             section={projectPage.crumb}
-            anchor={projectsContent.id}
+            href={`${config.routes.home}#${projectsContent.id}`}
             current={project.name}
           />
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-end lg:gap-16">

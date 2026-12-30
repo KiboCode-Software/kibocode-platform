@@ -14,9 +14,10 @@ import { PAGES } from '../i18n/pages.js';
  * Dominio definitivo. Debe coincidir exactamente con el de producción,
  * incluido el prefijo `www` o su ausencia: una URL canónica que no coincida
  * divide la autoridad entre dos direcciones.
+ * Hoy Vercel redirige `kibocode.lat` a `www`, así que la canónica lleva `www`.
  * Se puede sobrescribir con VITE_SITE_URL al compilar.
  */
-export const siteUrl = (process.env.VITE_SITE_URL || 'https://kibocode.lat').replace(
+export const siteUrl = (process.env.VITE_SITE_URL || 'https://www.kibocode.lat').replace(
   /\/+$/,
   '',
 );
@@ -33,12 +34,12 @@ const META = {
     es: {
       title: 'Software a medida y automatización para empresas | KiboCode',
       description:
-        'Software a medida, automatización y sistemas de gestión para empresas. Cotización cerrada, avances cada semana y código 100% tuyo. Diagnóstico gratis.',
+        'Software a medida, páginas web, apps, chatbots y automatización para empresas. Equipo en Colombia, cotización cerrada y código 100% tuyo.',
     },
     en: {
       title: 'Custom software and automation for companies | KiboCode',
       description:
-        'Custom software, process automation and management systems. Fixed quote, weekly progress and code that is 100% yours. Free assessment, fully remote.',
+        'Custom software, websites, apps, chatbots and automation for companies. Remote team in Colombia, fixed quote and code that is 100% yours.',
     },
   },
   privacy: {
@@ -69,10 +70,18 @@ function describe(page, language) {
     };
   }
 
+  if (page.type === 'service' || page.type === 'guide') {
+    const item = [...content.services, ...content.guides].find(({ key }) => key === page.key);
+    // Una guía comparte la imagen de su servicio.
+    return {
+      ...item.seo,
+      image: { ...OG_SIZE, url: `/og/servicio-${item.service ?? item.key}.jpg`, alt: item.title },
+    };
+  }
+
   const meta =
-    page.type === 'service'
-      ? content.services.find((item) => item.key === page.key).seo
-      : META[page.key][language];
+    { services: content.servicesPage, guides: content.guidesPage }[page.type]?.seo ??
+    META[page.key][language];
 
   return {
     ...meta,

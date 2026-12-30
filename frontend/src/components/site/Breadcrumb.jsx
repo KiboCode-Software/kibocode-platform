@@ -1,7 +1,7 @@
 import { useContent, useLanguage } from '../../i18n/LanguageContext.jsx';
 
-/** Ruta de navegación: inicio, sección de la portada y página actual. */
-export function Breadcrumb({ section, anchor, current }) {
+/** Ruta de navegación: inicio, sección (si la hay) y página actual. */
+export function Breadcrumb({ section, href, current }) {
   const { uiContent } = useContent();
   const { config } = useLanguage();
   const { home } = config.routes;
@@ -16,12 +16,16 @@ export function Breadcrumb({ section, anchor, current }) {
           </a>
         </li>
         <li aria-hidden="true">/</li>
-        <li>
-          <a href={`${home}#${anchor}`} className={link}>
-            {section}
-          </a>
-        </li>
-        <li aria-hidden="true">/</li>
+        {section && (
+          <>
+            <li>
+              <a href={href} className={link}>
+                {section}
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+          </>
+        )}
         <li aria-current="page" className="text-type">
           {current}
         </li>

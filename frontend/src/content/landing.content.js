@@ -6,7 +6,8 @@
  * comprobar. Nada de cifras de resultados hasta tener clientes que las avalen.
  */
 export { projects, projectPage } from './projects.content.js';
-export { services, servicePage } from './services.content.js';
+export { services, servicePage, servicesPage } from './services.content.js';
+export { guides, guidesPage } from './guides.content.js';
 
 export const navLinks = [
   { label: 'Proyectos', href: '#proyectos' },
@@ -38,6 +39,7 @@ export const footerContent = {
   tagline: 'Software a medida para empresas. Desde Colombia, en remoto para cualquier país.',
   projects: 'Proyectos',
   services: 'Servicios',
+  allServices: 'Todos los servicios',
   contact: 'Contacto',
   privacy: 'Aviso de Privacidad',
   responsible: 'Responsable',

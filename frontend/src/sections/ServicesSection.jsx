@@ -10,6 +10,7 @@ const SPANS = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7
 /** Servicios: un panel por servicio, con su dibujo y su enlace. */
 export function ServicesSection() {
   const { servicesContent, services } = useContent();
+  const main = services.filter((service) => !service.parent);
 
   return (
     <section id={servicesContent.id} className="scroll-mt-[72px] bg-mist py-20 md:py-28">
@@ -20,7 +21,7 @@ export function ServicesSection() {
         <p className="mt-4 max-w-[60ch] text-lg text-type-soft">{servicesContent.subtitle}</p>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-12">
-          {services.map((service, index) => (
+          {main.map((service, index) => (
             <ServicePanel
               key={service.key}
               service={service}

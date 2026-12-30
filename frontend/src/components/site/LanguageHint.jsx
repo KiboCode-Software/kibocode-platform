@@ -24,7 +24,7 @@ export function LanguageHint() {
   }, [language]);
 
   const page = resolvePath(path);
-  if (!suggested || !page) return null;
+  if (!suggested || !page?.paths[suggested]) return null;
 
   const { text, action, dismiss } = getContent(suggested).languageHint;
 
