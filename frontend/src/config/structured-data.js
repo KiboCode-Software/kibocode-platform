@@ -86,7 +86,7 @@ function organization(content) {
     address: { '@type': 'PostalAddress', addressCountry: 'CO' },
     areaServed: seo.areaServed,
     knowsLanguage: ['es', 'en'],
-    sameAs: ['https://github.com/KiboCode-Software'],
+    sameAs: [siteConfig.instagram.url, 'https://github.com/KiboCode-Software'],
     makesOffer: content.services.filter((service) => !service.parent).map((service) => ({
       '@type': 'Offer',
       itemOffered: {

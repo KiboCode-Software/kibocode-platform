@@ -10,6 +10,7 @@ export const siteConfig = {
     display: '+57 302 332 8465',
   },
   contactEmail: 'contacto@kibocode.lat',
+  instagram: { url: 'https://www.instagram.com/kibocode_sa/', display: '@kibocode_sa' },
 
   /**
    * Agendamiento, un evento por idioma: la descripción y las preguntas de

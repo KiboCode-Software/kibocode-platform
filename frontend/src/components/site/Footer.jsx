@@ -66,6 +66,9 @@ export function Footer() {
           <FooterLink href={`mailto:${siteConfig.contactEmail}`}>
             {siteConfig.contactEmail}
           </FooterLink>
+          <FooterLink href={siteConfig.instagram.url} target="_blank" rel="noopener">
+            Instagram: {siteConfig.instagram.display}
+          </FooterLink>
         </Column>
       </Wrap>
 
