@@ -52,6 +52,15 @@ export const PAGES = [
     },
   },
 
+  {
+    key: 'mantenimiento',
+    type: 'service',
+    paths: {
+      es: '/servicios/mantenimiento-de-computadores-pereira-dosquebradas',
+      en: '/en/services/computer-maintenance-pereira-dosquebradas',
+    },
+  },
+
   { key: 'privacy', type: 'privacy', paths: { es: '/privacidad', en: '/en/privacy' } },
 ];
 

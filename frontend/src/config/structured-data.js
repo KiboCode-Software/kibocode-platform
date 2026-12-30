@@ -63,9 +63,20 @@ function organization(content) {
         '@type': 'Service',
         name: service.title,
         description: service.summary,
+        areaServed: areaOf(service),
       },
     })),
   };
+}
+
+/** Zona de un servicio: sus ciudades si es presencial; si no, cualquiera. */
+function areaOf(service) {
+  if (!service.cities) return seo.areaServed;
+  return service.cities.map((name) => ({
+    '@type': 'City',
+    name,
+    containedInPlace: { '@type': 'AdministrativeArea', name: 'Risaralda, Colombia' },
+  }));
 }
 
 function website() {
@@ -103,7 +114,7 @@ function serviceNode(page, service) {
     description: service.lead,
     url: absolute(page.path),
     provider: { '@id': ORGANIZATION },
-    areaServed: seo.areaServed,
+    areaServed: areaOf(service),
   };
 }
 

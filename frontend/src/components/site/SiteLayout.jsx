@@ -3,8 +3,8 @@ import { Footer } from './Footer.jsx';
 import { LanguageHint } from './LanguageHint.jsx';
 import { useContent } from '../../i18n/LanguageContext.jsx';
 
-/** Marco común de las páginas públicas. */
-export function SiteLayout({ children }) {
+/** Marco común de las páginas públicas. `contact` cambia el botón principal. */
+export function SiteLayout({ contact, children }) {
   const { uiContent } = useContent();
 
   return (
@@ -15,7 +15,7 @@ export function SiteLayout({ children }) {
       >
         {uiContent.skip}
       </a>
-      <Navbar />
+      <Navbar contact={contact} />
       <main id="contenido">{children}</main>
       <Footer />
       <LanguageHint />

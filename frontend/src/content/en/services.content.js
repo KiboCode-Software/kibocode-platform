@@ -120,6 +120,66 @@ export const services = [
     ],
     project: 'divinity',
   },
+  {
+    key: 'mantenimiento',
+    title: 'Computer maintenance',
+    area: 'Only in Pereira and Dosquebradas, Colombia',
+    cities: ['Pereira', 'Dosquebradas'],
+    problem: 'A computer that is slow, overheats or will not start can stop a whole day’s work.',
+    summary: 'Preventive and corrective maintenance for desktop and laptop computers.',
+    seo: {
+      title: 'Computer maintenance in Pereira and Dosquebradas',
+      description:
+        'Preventive and corrective maintenance for desktops and laptops in Pereira and Dosquebradas, Colombia: cleaning, checks, fault diagnosis and repair.',
+    },
+    lead:
+      'Preventive and corrective maintenance to keep your computers running well for longer.',
+    groups: [
+      {
+        title: 'Preventive maintenance',
+        items: [
+          'Internal and external cleaning',
+          'Temperature, ventilation and thermal paste check',
+          'Disk and memory health check',
+          'System updates and optimisation',
+        ],
+        note: 'For computers that work and that you want to keep that way.',
+      },
+      {
+        title: 'Corrective maintenance',
+        items: [
+          'Diagnosis of computers that will not start, shut down or freeze',
+          'Replacement of faulty parts such as disk, memory or fan',
+          'System and software reinstallation',
+          'Removal of viruses and unwanted software',
+        ],
+        note: 'For computers that already have a fault.',
+      },
+    ],
+    questions: [
+      {
+        question: 'Which cities do you cover?',
+        answer:
+          'This service is available only in Pereira and Dosquebradas, in Risaralda, Colombia. Our software services are provided remotely, wherever you are.',
+      },
+      {
+        question: 'How often is preventive maintenance needed?',
+        answer:
+          'As a guide, once or twice a year. More often makes sense if the computer runs for many hours or sits in a dusty place.',
+      },
+      {
+        question: 'Could I lose my files?',
+        answer:
+          'Cleaning does not touch your files. If a repair means formatting or replacing the disk, we talk to you first to decide what to do with your information.',
+      },
+    ],
+    contact: {
+      title: 'Tell us what is wrong with your computer',
+      label: 'Message us on WhatsApp',
+      message:
+        'Hi KiboCode, I need maintenance for a computer. I am in (Pereira or Dosquebradas) and the problem is: ',
+    },
+  },
 ];
 
 export const servicePage = {

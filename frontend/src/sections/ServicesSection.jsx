@@ -21,9 +21,14 @@ export function ServicesSection() {
               key={service.key}
               className="grid gap-x-12 gap-y-4 border-b border-rule-strong py-9 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:py-11"
             >
-              <h3 className="display-tight text-2xl font-semibold leading-snug text-type text-balance">
-                {service.title}
-              </h3>
+              <div>
+                <h3 className="display-tight text-2xl font-semibold leading-snug text-type text-balance">
+                  {service.title}
+                </h3>
+                {service.area && (
+                  <p className="mt-2 font-semibold text-accent-700">{service.area}</p>
+                )}
+              </div>
               <div className="max-w-[62ch]">
                 <p className="text-lg leading-relaxed text-type">{service.problem}</p>
                 <p className="mt-3 text-lg leading-relaxed text-type-soft">{service.summary}</p>

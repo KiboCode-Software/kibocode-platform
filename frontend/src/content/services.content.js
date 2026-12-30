@@ -123,6 +123,69 @@ export const services = [
     ],
     project: 'divinity',
   },
+  {
+    key: 'mantenimiento',
+    title: 'Mantenimiento de computadores',
+    /* Único servicio presencial. `cities` limita la zona en los datos para
+       buscadores; `area` es lo que lee el visitante. */
+    area: 'Solo en Pereira y Dosquebradas',
+    cities: ['Pereira', 'Dosquebradas'],
+    problem: 'Un equipo lento, que se calienta o que no enciende detiene el trabajo de todo el día.',
+    summary:
+      'Mantenimiento preventivo y correctivo de computadores de escritorio y portátiles.',
+    seo: {
+      title: 'Mantenimiento de computadores en Pereira y Dosquebradas',
+      description:
+        'Mantenimiento preventivo y correctivo de computadores y portátiles en Pereira y Dosquebradas: limpieza, revisión, diagnóstico de fallas y reparación.',
+    },
+    lead:
+      'Mantenimiento preventivo y correctivo para que tus computadores funcionen bien y duren más.',
+    groups: [
+      {
+        title: 'Mantenimiento preventivo',
+        items: [
+          'Limpieza interna y externa del equipo',
+          'Revisión de temperatura, ventilación y pasta térmica',
+          'Revisión del estado del disco y la memoria',
+          'Actualización y optimización del sistema',
+        ],
+        note: 'Para equipos que funcionan y quieres que sigan así.',
+      },
+      {
+        title: 'Mantenimiento correctivo',
+        items: [
+          'Diagnóstico de equipos que no encienden, se apagan o se bloquean',
+          'Cambio de piezas dañadas, como disco, memoria o ventilador',
+          'Reinstalación del sistema y los programas',
+          'Eliminación de virus y programas no deseados',
+        ],
+        note: 'Para equipos que ya presentan una falla.',
+      },
+    ],
+    questions: [
+      {
+        question: '¿En qué ciudades atienden?',
+        answer:
+          'Este servicio está disponible solo en Pereira y Dosquebradas, Risaralda. Nuestros servicios de software sí se prestan en remoto para cualquier lugar.',
+      },
+      {
+        question: '¿Cada cuánto conviene un mantenimiento preventivo?',
+        answer:
+          'Como referencia, una o dos veces al año. Conviene hacerlo más seguido si el equipo pasa muchas horas encendido o está en un lugar con polvo.',
+      },
+      {
+        question: '¿Puedo perder mis archivos?',
+        answer:
+          'Una limpieza no toca tus archivos. Si una reparación exige formatear o cambiar el disco, lo hablamos contigo antes para decidir qué hacer con tu información.',
+      },
+    ],
+    contact: {
+      title: 'Cuéntanos qué le pasa a tu equipo',
+      label: 'Escribir por WhatsApp',
+      message:
+        'Hola KiboCode, necesito mantenimiento para un equipo. Estoy en (Pereira o Dosquebradas) y lo que le pasa es: ',
+    },
+  },
 ];
 
 export const servicePage = {

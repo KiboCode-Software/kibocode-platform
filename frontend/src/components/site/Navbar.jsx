@@ -4,9 +4,10 @@ import { Wrap } from './Wrap.jsx';
 import { SiteButton } from './SiteButton.jsx';
 import { Logo } from '../ui/Logo.jsx';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher.jsx';
+import { whatsappUrl } from '../../config/site.config.js';
 import { useContent, useLanguage } from '../../i18n/LanguageContext.jsx';
 
-export function Navbar() {
+export function Navbar({ contact }) {
   const [open, setOpen] = useState(false);
   const { navLinks, uiContent, contactContent } = useContent();
   const { config, path } = useLanguage();
@@ -14,7 +15,12 @@ export function Navbar() {
   // En la portada las anclas son locales; en el resto llevan a la portada.
   const { home } = config.routes;
   const to = (anchor) => (path === home ? anchor : `${home}${anchor}`);
-  const contact = to(`#${contactContent.id}`);
+  const cta = contact
+    ? {
+        label: contact.label,
+        link: { href: whatsappUrl(contact.message), target: '_blank', rel: 'noopener' },
+      }
+    : { label: uiContent.cta, link: { href: to(`#${contactContent.id}`) } };
 
   // Bloquea el scroll del fondo mientras el menú móvil está abierto
   useEffect(() => {
@@ -58,8 +64,8 @@ export function Navbar() {
         <div className="flex items-center gap-2 lg:gap-4">
           <LanguageSwitcher />
           <div className="hidden lg:block">
-            <SiteButton size="sm" href={contact}>
-              {uiContent.cta}
+            <SiteButton size="sm" {...cta.link}>
+              {cta.label}
             </SiteButton>
           </div>
           <button
@@ -97,8 +103,8 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
-          <SiteButton href={contact} onClick={() => setOpen(false)} className="mt-6">
-            {uiContent.cta}
+          <SiteButton {...cta.link} onClick={() => setOpen(false)} className="mt-6">
+            {cta.label}
           </SiteButton>
         </Wrap>
       </div>
