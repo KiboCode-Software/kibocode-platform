@@ -1,7 +1,7 @@
 # KiboCode — frontend
 
-React 18 + Vite 6 + Tailwind 4. Contiene la landing pública y la plataforma
-interna; comparten componentes y paleta, pero no se enlazan entre sí.
+React 18 + Vite 6 + Tailwind 4. Contiene el sitio público, claro, y la
+plataforma interna, oscura (clase `.plataforma`). No se enlazan entre sí.
 
 ## Arrancar
 
@@ -24,9 +24,10 @@ La plataforma necesita además el backend corriendo (ver `../backend/README.md`)
 src/
 ├── config/       site.config.js — datos de contacto, rutas, URL de la API
 ├── content/      todo el copy, separado de los componentes
-├── components/   ui/ (primitivas) y layout/ (navbar, footer, section)
-├── sections/     secciones de la landing
-├── pages/        LandingPage, PrivacyPage, PlatformPage
+├── i18n/         idiomas y pages.js, el mapa de páginas públicas
+├── components/   site/ (sitio público) y ui/ (compartidos y plataforma)
+├── sections/     secciones de la portada
+├── pages/        portada, proyecto, servicio, privacidad, 404 y plataforma
 ├── hooks/        useRoute, useContactForm
 ├── platform/     plataforma interna
 │   ├── api/      cliente HTTP con JWT y refresco de token
@@ -45,17 +46,29 @@ Dos reglas que sostienen la organización:
 
 ## SEO
 
-Todo se configura en **`src/config/seo.config.js`**. `vite-seo-plugin.js` lo
-inyecta en `index.html` durante la compilación (etiquetas meta, Open Graph y
-JSON-LD) y genera `robots.txt` y `sitemap.xml`.
+Cada página pública está en **`src/i18n/pages.js`**, con su dirección en cada
+idioma. De ahí salen el router, el selector de idioma, los `hreflang` y el
+sitemap. El título y la descripción de cada proyecto y servicio van en su
+contenido (`content/projects.content.js`, `content/services.content.js`); los
+de la portada y el aviso, en `config/seo.config.js`.
 
-Los datos estructurados salen del mismo contenido que ve el visitante
-(`src/config/structured-data.js` lee las FAQ de `content/`), así que no se
-pueden desincronizar.
+`scripts/prerender.js` escribe los metadatos y los datos estructurados
+(`config/structured-data.js`) en el HTML de cada página, y `vite-seo-plugin.js`
+genera `robots.txt` y `sitemap.xml`. Al cambiar el contenido público, actualiza
+`contentUpdated` en `seo.config.js`.
+
+### Añadir un proyecto
+
+1. Entrada en `src/i18n/pages.js` con `type: 'project'` y su ruta por idioma.
+2. Su contenido, con la misma `key`, en los dos `projects.content.js`.
+3. Capturas 16:10 en `public/proyectos/`, en dos anchos:
+   `<nombre>-800.webp` y `<nombre>-1600.webp`.
+4. Imagen para redes de 1200×630 en `public/og/<key>.jpg`.
+
+Solo hechos que se puedan comprobar, y ninguna captura con datos reales.
 
 **`npm run build` pre-renderiza las páginas públicas a HTML estático**: el
-contenido queda escrito en `dist/index.html` y `dist/privacidad/index.html`,
-de modo que los rastreadores no dependen de ejecutar JavaScript. En el
+contenido queda escrito en `dist/index.html`, `dist/privacidad.html`…, de modo que los rastreadores no dependen de ejecutar JavaScript. En el
 navegador React hidrata ese mismo marcado.
 
 > Al pre-renderizar, **nada que dependa del navegador puede decidir el marcado
@@ -70,9 +83,9 @@ sitemap, así que cambiarlo en ese único sitio actualiza todo.
 
 ## Marca
 
-El logo vive en **`public/logo.png`** (192×192). Desde ahí lo usan el
-componente `ui/Logo.jsx`, el favicon y la miniatura de Open Graph, siempre por
-ruta absoluta `/logo.png`.
+El isotipo es `public/logo-mark.svg` (lo usa `ui/Logo.jsx`); `logo.svg` y
+`logo.png` (512×512) son el favicon. Las tipografías están en `public/fonts/`
+(licencia SIL Open Font), sin peticiones a Google.
 
 > No lo pongas en `dist/`: esa carpeta es la salida del build y Vite la vacía
 > en cada compilación, además de estar en `.gitignore`, así que el archivo se
@@ -83,14 +96,27 @@ ruta absoluta `/logo.png`.
 
 | Ruta | Vista |
 |---|---|
-| `/` | Landing pública |
-| `/privacidad` | Aviso de privacidad |
+| `/` y `/en` | Portada |
+| `/proyectos/…` y `/en/projects/…` | Caso de un proyecto |
+| `/servicios/…` y `/en/services/…` | Página de un servicio |
+| `/privacidad` y `/en/privacy` | Aviso de privacidad |
 | `/plataforma` | Plataforma interna (no enlazada desde la landing) |
+| cualquier otra | Página 404 (`404.html`) |
 
 El enrutado es propio y mínimo (`hooks/useRoute.js`, basado en `pathname`), sin
-librería externa. **En producción el servidor debe devolver `index.html` para
-rutas desconocidas**, o entrar directo a `/plataforma` dará 404. La config de
-nginx en `../deploy/nginx.conf` ya lo contempla.
+librería externa. El build genera un HTML por ruta (`en.html`,
+`plataforma.html`…) y el servidor debe servirlos sin la extensión: en Vercel lo
+hace `cleanUrls` (`vercel.json`) y en nginx, `../deploy/nginx.conf`.
+
+Al entrar a `/plataforma` se consulta `/api/auth/health/`. Si el backend no
+responde, se muestra la pantalla de mantenimiento; cuando vuelve a estar
+activo, el panel aparece sin tocar nada.
+
+## Seguridad
+
+`vercel.json` define las cabeceras, incluida una política de contenido (CSP) que
+solo admite scripts propios y el píxel de TikTok. Si se añade otro servicio
+externo, o `VITE_API_URL` apunta a otro dominio, hay que autorizarlo ahí.
 
 ## API
 

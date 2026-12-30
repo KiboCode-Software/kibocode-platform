@@ -12,7 +12,7 @@ export const privacyContent = {
   title: 'Aviso de Privacidad',
   subtitle: 'Aviso de tratamiento de datos personales',
   intro: `En cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de 2013 sobre protección de datos personales en Colombia, ${name} informa a los usuarios de este sitio web lo siguiente:`,
-  lastUpdated: `Última actualización: ${legal.lastUpdated}`,
+  lastUpdated: `Última actualización: ${legal.lastUpdated.es}`,
   backLabel: 'Volver al inicio',
   blocks: [
     {

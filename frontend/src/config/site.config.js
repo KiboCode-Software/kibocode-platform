@@ -8,7 +8,6 @@ export const siteConfig = {
   whatsapp: {
     number: '573023328465', // +57 302 332 8465 — WhatsApp Business
     display: '+57 302 332 8465',
-    message: 'Hola, me interesa iniciar un proyecto con KiboCode.',
   },
   contactEmail: 'contacto@kibocode.lat',
 
@@ -29,7 +28,7 @@ export const siteConfig = {
   legal: {
     ownerName: 'Juan Manuel Colorado Duque',
     country: 'Colombia',
-    lastUpdated: '15 de agosto de 2026',
+    lastUpdated: { es: '15 de agosto de 2026', en: 'August 15, 2026' },
   },
 };
 
@@ -55,7 +54,7 @@ export const routes = {
 // `vite.config.js` (Node puro), donde `import.meta.env` no existe.
 export const apiBaseUrl = (import.meta.env?.VITE_API_URL || '').replace(/\/+$/, '');
 
-export const whatsappUrl = (text = siteConfig.whatsapp.message) =>
+export const whatsappUrl = (text) =>
   `https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent(text)}`;
 
 /** Enlace de agendamiento del idioma indicado, con el español como respaldo. */

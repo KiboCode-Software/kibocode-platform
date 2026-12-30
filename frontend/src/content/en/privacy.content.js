@@ -14,7 +14,7 @@ export const privacyContent = {
   title: 'Privacy Notice',
   subtitle: 'Notice on the processing of personal data',
   intro: `In accordance with Law 1581 of 2012 and Decree 1377 of 2013 on the protection of personal data in Colombia, ${name} informs users of this website of the following:`,
-  lastUpdated: `Last updated: ${legal.lastUpdated}`,
+  lastUpdated: `Last updated: ${legal.lastUpdated.en}`,
   backLabel: 'Back to home',
   blocks: [
     {

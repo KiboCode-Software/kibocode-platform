@@ -2,10 +2,13 @@
  * Datos de SEO en un solo lugar.
  *
  * Se consumen en tiempo de compilación desde `vite.config.js`, que los
- * inyecta como etiquetas meta y JSON-LD dentro de `index.html`. Al quedar en
+ * inyecta como etiquetas meta dentro de `index.html`. Al quedar en
  * el HTML estático, los ven todos los rastreadores — incluidos los de redes
  * sociales y buscadores que no ejecutan JavaScript.
  */
+
+import { getContent } from '../content/index.js';
+import { PAGES } from '../i18n/pages.js';
 
 /**
  * Dominio definitivo. Debe coincidir exactamente con el de producción,
@@ -18,106 +21,84 @@ export const siteUrl = (process.env.VITE_SITE_URL || 'https://kibocode.lat').rep
   '',
 );
 
-export const seo = {
-  siteName: 'KiboCode',
-  /* Español neutro, no de un país concreto: trabajamos en remoto con
-     empresas de cualquier lugar. */
-  locale: 'es_LA',
-  lang: 'es',
+/** Última vez que cambió el contenido público. Va al sitemap: Google solo
+ *  hace caso de `lastmod` si es cierto, así que no se usa la fecha del build. */
+export const contentUpdated = '2026-12-30';
 
-  /* El título es lo que más pesa: qué somos y qué hacemos. Sin país: el
-     estar en Colombia es dónde estamos, no a quién le vendemos. */
-  title: 'KiboCode | Desarrollo de software a medida para empresas',
-
-  /* ~155 caracteres: lo que Google muestra sin recortar. */
-  description:
-    'Desarrollamos software a medida para empresas de cualquier país: plataformas web, automatización de procesos y sistemas de gestión. Trabajo 100% remoto.',
-
-  /* Frase corta para redes sociales, donde el espacio es menor. */
-  socialDescription:
-    'Software a medida que convierte horas de trabajo manual en rentabilidad. Desarrollo web, automatización de procesos y sistemas de gestión.',
-
-  image: '/logo.png',
-  imageAlt: 'KiboCode — software a medida',
-
-  /**
-   * Zona de servicio: sin límite geográfico. El domicilio en Colombia se
-   * declara aparte, en la dirección de la organización — eso da credibilidad
-   * de empresa real sin decirle a nadie que solo atendemos un país.
-   */
-  areaServed: 'Worldwide',
-
-  /* Qué hacemos, en el vocabulario con el que la gente busca. */
-  services: [
-    {
-      name: 'Desarrollo de software a medida',
+/* Título y descripción de las páginas que no son un caso ni un servicio;
+   esos los llevan en su propio contenido. El título es lo que más pesa, y
+   la descripción se corta hacia los 155 caracteres. */
+const META = {
+  home: {
+    es: {
+      title: 'Software a medida y automatización para empresas | KiboCode',
       description:
-        'Plataformas web, PWAs y aplicaciones empresariales construidas según los requerimientos exactos del cliente.',
+        'Software a medida, automatización y sistemas de gestión para empresas. Cotización cerrada, avances cada semana y código 100% tuyo. Diagnóstico gratis.',
     },
-    {
-      name: 'Automatización de procesos',
+    en: {
+      title: 'Custom software and automation for companies | KiboCode',
       description:
-        'Integración de APIs, sincronización entre sistemas y eliminación de tareas manuales repetitivas.',
+        'Custom software, process automation and management systems. Fixed quote, weekly progress and code that is 100% yours. Free assessment, fully remote.',
     },
-    {
-      name: 'Sistemas de gestión (SGI / CRM)',
-      description:
-        'Software interno para control de inventarios, clientes y operación en tiempo real.',
-    },
-  ],
-
-  /**
-   * Páginas indexables. Cada una lleva su propio título y descripción: si
-   * comparten los de la portada, los buscadores las tratan como duplicados
-   * y solo indexan una.
-   */
-  pages: [
-    {
-      path: '/',
-      lang: 'es',
-      group: 'home',
-      priority: '1.0',
-      changefreq: 'monthly',
-      title: 'KiboCode | Desarrollo de software a medida para empresas',
-      description:
-        'Desarrollamos software a medida para empresas de cualquier país: plataformas web, automatización de procesos y sistemas de gestión. Trabajo 100% remoto.',
-      structuredData: true,
-    },
-    {
-      path: '/privacidad',
-      lang: 'es',
-      group: 'privacy',
-      priority: '0.3',
-      changefreq: 'yearly',
+  },
+  privacy: {
+    es: {
       title: 'Aviso de Privacidad | KiboCode',
       description:
         'Cómo trata KiboCode tus datos personales conforme a la Ley 1581 de 2012: qué recolectamos, para qué, cuánto tiempo y cómo ejercer tus derechos.',
-      structuredData: false,
     },
-    {
-      path: '/en',
-      lang: 'en',
-      group: 'home',
-      priority: '1.0',
-      changefreq: 'monthly',
-      title: 'KiboCode | Custom software development for growing companies',
-      description:
-        'We build custom software for companies in any country: web platforms, process automation and management systems. Fully remote engineering team.',
-      structuredData: true,
-    },
-    {
-      path: '/en/privacy',
-      lang: 'en',
-      group: 'privacy',
-      priority: '0.3',
-      changefreq: 'yearly',
+    en: {
       title: 'Privacy Notice | KiboCode',
       description:
         'How KiboCode processes your personal data under Colombian Law 1581 of 2012: what we collect, why, for how long and how to exercise your rights.',
-      structuredData: false,
     },
-  ],
+  },
+};
 
-  /* La plataforma interna no debe indexarse. */
-  disallow: ['/plataforma', '/api/', '/admin/'],
+const OG_SIZE = { width: 1200, height: 630 };
+
+function describe(page, language) {
+  const content = getContent(language);
+
+  if (page.type === 'project') {
+    const project = content.projects.find((item) => item.key === page.key);
+    return {
+      ...project.seo,
+      image: { ...OG_SIZE, url: `/og/${page.key}.jpg`, alt: project.shots[0].alt },
+      shots: project.shots,
+    };
+  }
+
+  const meta =
+    page.type === 'service'
+      ? content.services.find((item) => item.key === page.key).seo
+      : META[page.key][language];
+
+  return {
+    ...meta,
+    image: { ...OG_SIZE, url: `/og/kibocode-${language}.jpg`, alt: content.heroContent.title },
+  };
+}
+
+export const seo = {
+  siteName: 'KiboCode',
+
+  /* Zona de servicio: sin límite geográfico. El domicilio en Colombia se
+     declara aparte, en la dirección de la organización. */
+  areaServed: 'Worldwide',
+
+  /** Una entrada por página e idioma, sacada del mapa de rutas. */
+  pages: PAGES.flatMap((page) =>
+    Object.entries(page.paths).map(([language, path]) => ({
+      key: page.key,
+      type: page.type,
+      lang: language,
+      path,
+      ...describe(page, language),
+    })),
+  ),
+
+  /* Aquí no va `/plataforma`: lleva `noindex`, y para que un buscador lo lea
+     tiene que poder abrir la página. */
+  disallow: ['/api/', '/admin/'],
 };

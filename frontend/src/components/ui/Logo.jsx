@@ -13,8 +13,10 @@ const SIZES = {
  * y el que aparece en cada esquina de la página, así que es el que fija el
  * color en la memoria antes de que se vea nada más.
  *
- * Aquí va la marca sin disco: sobre los fondos ink el círculo negro no
- * aporta nada y solo le quita aire. El disco se reserva para donde el fondo
+ * `tone` dice sobre qué fondo va: oscuro en la plataforma, claro en el sitio.
+ *
+ * Aquí va la marca sin disco: el círculo negro no aporta nada y solo
+ * le quita aire. El disco se reserva para donde el fondo
  * no lo controlamos — la pestaña del navegador, el icono de iOS y la
  * cabecera de los PDF, que van sobre papel blanco.
  *
@@ -23,17 +25,19 @@ const SIZES = {
  * ruta absoluta y no por import. Nunca desde `dist/`: esa carpeta es la
  * salida del build y se borra al compilar.
  */
-export function Logo({ href = routes.home, size = 'md', onClick, className = '' }) {
+export function Logo({
+  href = routes.home,
+  size = 'md',
+  tone = 'dark',
+  homeLabel = 'inicio',
+  onClick,
+  className = '',
+}) {
   const { box, text } = SIZES[size] ?? SIZES.md;
 
   const content = (
     <>
       <span className={`relative ${box} shrink-0`}>
-        {/* Halo: la marca es la fuente de luz de toda la página. */}
-        <span
-          aria-hidden="true"
-          className="glow-mark absolute -inset-2 opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-100"
-        />
         <img
           src="/logo-mark.svg"
           alt=""
@@ -43,7 +47,9 @@ export function Logo({ href = routes.home, size = 'md', onClick, className = '' 
         />
       </span>
       <span
-        className={`display-tight font-semibold text-silver-50 ${text}`}
+        className={`display-tight font-semibold ${text} ${
+          tone === 'light' ? 'text-type' : 'text-silver-50'
+        }`}
       >
         {siteConfig.name}
         <span className="text-accent-500">.</span>
@@ -66,7 +72,7 @@ export function Logo({ href = routes.home, size = 'md', onClick, className = '' 
       href={href}
       onClick={onClick}
       className={classes}
-      aria-label={`${siteConfig.name} — inicio`}
+      aria-label={`${siteConfig.name}, ${homeLabel}`}
     >
       {content}
     </a>

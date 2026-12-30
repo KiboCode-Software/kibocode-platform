@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { usePlatformStatus } from '../platform/api/usePlatformStatus.js';
 import { useSession } from '../platform/auth/useSession.js';
 import { Sidebar } from '../platform/components/Sidebar.jsx';
 import { ClientPortalView } from '../platform/views/ClientPortalView.jsx';
@@ -7,6 +8,7 @@ import { ClientsView } from '../platform/views/ClientsView.jsx';
 import { DocumentEditorView } from '../platform/views/DocumentEditorView.jsx';
 import { DocumentsView } from '../platform/views/DocumentsView.jsx';
 import { LoginView } from '../platform/views/LoginView.jsx';
+import { MaintenanceView } from '../platform/views/MaintenanceView.jsx';
 import { ProjectsView } from '../platform/views/ProjectsView.jsx';
 
 const SECTIONS = [
@@ -16,15 +18,22 @@ const SECTIONS = [
 ];
 
 export function PlatformPage() {
+  const { status, retry } = usePlatformStatus();
+
+  if (status === 'checking') return <LoadingScreen message="Conectando…" />;
+  if (status === 'offline') return <MaintenanceView onRetry={retry} />;
+
+  return <Platform />;
+}
+
+/**
+ * Va aparte para que la sesión solo se valide con el backend activo: si se
+ * validara durante una caída, el fallo cerraría la sesión del usuario.
+ */
+function Platform() {
   const { session, checking, signIn, signOut } = useSession();
 
-  if (checking) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-ink-950">
-        <p className="text-sm text-silver-400">Verificando sesión…</p>
-      </div>
-    );
-  }
+  if (checking) return <LoadingScreen message="Verificando sesión…" />;
 
   if (!session) {
     return <LoginView onSignedIn={signIn} />;
@@ -35,6 +44,14 @@ export function PlatformPage() {
   }
 
   return <VendorDashboard session={session} onSignOut={signOut} />;
+}
+
+function LoadingScreen({ message }) {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-ink-950">
+      <p className="text-sm text-silver-400">{message}</p>
+    </div>
+  );
 }
 
 function VendorDashboard({ session, onSignOut }) {

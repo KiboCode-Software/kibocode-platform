@@ -31,8 +31,12 @@ export function useContactForm() {
     registrarContacto();
 
     const url = whatsappUrl(buildWhatsappMessage(values, whatsappMessage));
-    const popup = window.open(url, '_blank', 'noopener');
-    if (!popup) {
+    // Sin 'noopener' en las opciones: con él, `window.open` devuelve siempre
+    // null y no se distingue de un bloqueo. Se corta el vínculo a mano.
+    const popup = window.open(url, '_blank');
+    if (popup) {
+      popup.opener = null;
+    } else {
       // Bloqueador de popups: navegamos en la misma pestaña
       window.location.href = url;
     }
