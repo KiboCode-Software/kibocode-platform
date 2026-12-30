@@ -3,7 +3,6 @@ export const services = [
   {
     key: 'medida',
     title: 'Custom software development',
-    problem: 'Off-the-shelf software makes you bend your operation to fit the tool.',
     summary:
       'Client portals, quoting tools, web platforms and apps built around your real process.',
     seo: {
@@ -43,7 +42,6 @@ export const services = [
   {
     key: 'automatizacion',
     title: 'Process automation',
-    problem: 'Your team copies the same data from email to spreadsheet and from spreadsheet to system.',
     summary:
       'We connect your tools, keep information in sync and turn manual reports into automatic ones.',
     seo: {
@@ -83,7 +81,6 @@ export const services = [
   {
     key: 'gestion',
     title: 'Management systems',
-    problem: 'Inventory, clients and payments spread across files and two people’s memory.',
     summary:
       'One place for clients, inventory, payments and operations, with role permissions and current data.',
     seo: {
@@ -125,7 +122,6 @@ export const services = [
     title: 'Computer maintenance',
     area: 'Only in Pereira and Dosquebradas, Colombia',
     cities: ['Pereira', 'Dosquebradas'],
-    problem: 'A computer that is slow, overheats or will not start can stop a whole day’s work.',
     summary: 'Preventive and corrective maintenance for desktop and laptop computers.',
     seo: {
       title: 'Computer maintenance in Pereira and Dosquebradas',

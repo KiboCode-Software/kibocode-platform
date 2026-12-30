@@ -2,6 +2,7 @@ import { SiteLayout } from '../components/site/SiteLayout.jsx';
 import { Breadcrumb } from '../components/site/Breadcrumb.jsx';
 import { ContactBand } from '../components/site/ContactBand.jsx';
 import { Questions } from '../components/site/Questions.jsx';
+import { ServiceArt } from '../components/site/ServiceArt.jsx';
 import { Shot } from '../components/site/Shot.jsx';
 import { SiteButton } from '../components/site/SiteButton.jsx';
 import { TextLink } from '../components/site/TextLink.jsx';
@@ -43,27 +44,32 @@ export function ServicePage({ serviceKey }) {
             anchor={servicesContent.id}
             current={service.title}
           />
-          <h1 className="display mt-6 max-w-[18ch] text-4xl font-semibold leading-[1.1] text-type text-balance sm:text-5xl">
-            {service.title}
-          </h1>
-          {service.area && (
-            <p className="mt-4 text-lg font-semibold text-accent-700">{service.area}</p>
-          )}
-          <p className="mt-6 max-w-[56ch] text-xl leading-relaxed text-type-soft">{service.lead}</p>
-          {service.contact ? (
-            <SiteButton
-              href={whatsappUrl(service.contact.message)}
-              target="_blank"
-              rel="noopener"
-              className="mt-9"
-            >
-              {service.contact.label}
-            </SiteButton>
-          ) : (
-            <SiteButton href={`${config.routes.home}#${contactContent.id}`} className="mt-9">
-              {uiContent.cta}
-            </SiteButton>
-          )}
+          <div className="mt-6 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h1 className="display max-w-[18ch] text-4xl font-semibold leading-[1.1] text-type text-balance sm:text-5xl">
+                {service.title}
+              </h1>
+              {service.area && (
+                <p className="mt-4 text-lg font-semibold text-accent-700">{service.area}</p>
+              )}
+              <p className="mt-6 max-w-[56ch] text-xl leading-relaxed text-type-soft">{service.lead}</p>
+              {service.contact ? (
+                <SiteButton
+                  href={whatsappUrl(service.contact.message)}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-9"
+                >
+                  {service.contact.label}
+                </SiteButton>
+              ) : (
+                <SiteButton href={`${config.routes.home}#${contactContent.id}`} className="mt-9">
+                  {uiContent.cta}
+                </SiteButton>
+              )}
+            </div>
+            <ServiceArt service={serviceKey} className="aspect-[16/10] rounded-xl" />
+          </div>
         </Wrap>
       </div>
 

@@ -65,6 +65,9 @@ genera `robots.txt` y `sitemap.xml`. Al cambiar el contenido público, actualiza
    `<nombre>-800.webp` y `<nombre>-1600.webp`.
 4. Imagen para redes de 1200×630 en `public/og/<key>.jpg`.
 
+Un servicio nuevo sigue los pasos 1 y 2 (`type: 'service'`,
+`services.content.js`) y necesita su dibujo en `components/site/ServiceArt.jsx`.
+
 Solo hechos que se puedan comprobar, y ninguna captura con datos reales.
 
 **`npm run build` pre-renderiza las páginas públicas a HTML estático**: el

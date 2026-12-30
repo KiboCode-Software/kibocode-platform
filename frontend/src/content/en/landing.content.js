@@ -67,6 +67,7 @@ export const projectsContent = {
 export const servicesContent = {
   id: 'services',
   title: 'How we can help',
+  subtitle: 'From the system that runs your business to the computer you use it on.',
 };
 
 export const methodologyContent = {

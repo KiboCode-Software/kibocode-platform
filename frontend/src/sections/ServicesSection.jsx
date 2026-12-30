@@ -1,12 +1,15 @@
 import { Wrap } from '../components/site/Wrap.jsx';
-import { TextLink } from '../components/site/TextLink.jsx';
+import { ServiceArt } from '../components/site/ServiceArt.jsx';
 import { pathFor } from '../i18n/pages.js';
 import { useContent, useLanguage } from '../i18n/LanguageContext.jsx';
 
-/** Servicios en filas: qué es, qué problema resuelve y qué hacemos. */
+/* Anchos alternos: 7/5 arriba y 5/7 abajo, para que no se lea como una
+   cuadrícula de cuatro cajas iguales. */
+const SPANS = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7'];
+
+/** Servicios: un panel por servicio, con su dibujo y su enlace. */
 export function ServicesSection() {
-  const { servicesContent, services, servicePage } = useContent();
-  const { language } = useLanguage();
+  const { servicesContent, services } = useContent();
 
   return (
     <section id={servicesContent.id} className="scroll-mt-[72px] bg-mist py-20 md:py-28">
@@ -14,33 +17,52 @@ export function ServicesSection() {
         <h2 className="display text-3xl font-semibold text-type sm:text-4xl">
           {servicesContent.title}
         </h2>
+        <p className="mt-4 max-w-[60ch] text-lg text-type-soft">{servicesContent.subtitle}</p>
 
-        <div className="mt-12 border-t border-rule-strong">
-          {services.map((service) => (
-            <article
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-12">
+          {services.map((service, index) => (
+            <ServicePanel
               key={service.key}
-              className="grid gap-x-12 gap-y-4 border-b border-rule-strong py-9 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:py-11"
-            >
-              <div>
-                <h3 className="display-tight text-2xl font-semibold leading-snug text-type text-balance">
-                  {service.title}
-                </h3>
-                {service.area && (
-                  <p className="mt-2 font-semibold text-accent-700">{service.area}</p>
-                )}
-              </div>
-              <div className="max-w-[62ch]">
-                <p className="text-lg leading-relaxed text-type">{service.problem}</p>
-                <p className="mt-3 text-lg leading-relaxed text-type-soft">{service.summary}</p>
-                <TextLink href={pathFor(service.key, language)} className="mt-3">
-                  {servicePage.readMore}
-                  <span className="sr-only">: {service.title}</span>
-                </TextLink>
-              </div>
-            </article>
+              service={service}
+              className={SPANS[index % SPANS.length]}
+            />
           ))}
         </div>
       </Wrap>
     </section>
+  );
+}
+
+/** Todo el panel se puede pulsar: el enlace se estira hasta los bordes. */
+function ServicePanel({ service, className }) {
+  const { servicePage } = useContent();
+  const { language } = useLanguage();
+
+  return (
+    <article
+      className={`panel relative flex flex-col overflow-hidden rounded-xl bg-white transition-shadow duration-300 hover:shadow-[0_24px_50px_-24px_rgb(27_16_41/0.4)] ${className}`}
+    >
+      <ServiceArt service={service.key} className="h-52 lg:h-72" />
+      <div className="flex flex-1 flex-col p-6 sm:p-8">
+        <h3 className="display-tight text-2xl font-semibold leading-snug text-type text-balance">
+          <a
+            href={pathFor(service.key, language)}
+            className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent-700"
+          >
+            {service.title}
+          </a>
+        </h3>
+        {service.area && <p className="mt-1 font-semibold text-accent-700">{service.area}</p>}
+        <p className="mb-6 mt-3 max-w-[56ch] text-lg leading-relaxed text-type-soft">
+          {service.summary}
+        </p>
+        <p
+          aria-hidden="true"
+          className="mt-auto font-semibold text-accent-700 underline decoration-accent-700/30 decoration-2 underline-offset-[6px]"
+        >
+          {servicePage.readMore}
+        </p>
+      </div>
+    </article>
   );
 }

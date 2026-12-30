@@ -6,7 +6,6 @@ export const services = [
   {
     key: 'medida',
     title: 'Desarrollo de software a medida',
-    problem: 'El software genérico te obliga a adaptar tu operación a la herramienta.',
     summary:
       'Portales de clientes, cotizadores, plataformas web y aplicaciones construidas sobre tu proceso real.',
     seo: {
@@ -46,7 +45,6 @@ export const services = [
   {
     key: 'automatizacion',
     title: 'Automatización de procesos',
-    problem: 'Tu equipo copia los mismos datos del correo al Excel y del Excel al sistema.',
     summary:
       'Conectamos tus herramientas, sincronizamos la información y convertimos reportes manuales en automáticos.',
     seo: {
@@ -86,7 +84,6 @@ export const services = [
   {
     key: 'gestion',
     title: 'Sistemas de gestión',
-    problem: 'Inventario, clientes y pagos repartidos en archivos y en la memoria de dos personas.',
     summary:
       'Un solo lugar para clientes, inventario, cobros y operación, con permisos por rol y datos al día.',
     seo: {
@@ -130,7 +127,6 @@ export const services = [
        buscadores; `area` es lo que lee el visitante. */
     area: 'Solo en Pereira y Dosquebradas',
     cities: ['Pereira', 'Dosquebradas'],
-    problem: 'Un equipo lento, que se calienta o que no enciende detiene el trabajo de todo el día.',
     summary:
       'Mantenimiento preventivo y correctivo de computadores de escritorio y portátiles.',
     seo: {

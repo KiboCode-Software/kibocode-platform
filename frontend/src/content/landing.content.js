@@ -68,6 +68,7 @@ export const projectsContent = {
 export const servicesContent = {
   id: 'servicios',
   title: 'En qué te podemos ayudar',
+  subtitle: 'Del sistema que dirige tu operación al computador en el que lo usas.',
 };
 
 export const methodologyContent = {

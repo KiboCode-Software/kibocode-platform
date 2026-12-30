@@ -161,6 +161,53 @@ details summary::-webkit-details-marker {
   display: none;
 }
 
+/* ── Ilustraciones de los servicios ────────────────────────────────
+   Se mueven al pasar por encima del panel, como respuesta y no como
+   reclamo. Solo los datos de la automatización viajan siempre: ese
+   movimiento es lo que el dibujo explica. */
+.arte-pieza,
+.arte-sueltos,
+.arte-ventilador {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arte-pieza {
+  transform: translate(34px, -26px) rotate(7deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.panel:hover .arte-pieza {
+  transform: none;
+}
+
+.arte-sueltos {
+  transform-origin: 320px 160px;
+}
+
+.panel:hover .arte-sueltos {
+  transform: scale(0.8);
+}
+
+.arte-ventilador {
+  transform-origin: 240px 146px;
+}
+
+.panel:hover .arte-ventilador {
+  transform: rotate(288deg);
+}
+
+.arte-flujo {
+  stroke-dasharray: 2 26;
+  animation: flujo 1.6s linear infinite;
+}
+
+@keyframes flujo {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
 /* ── Foco visible ──────────────────────────────────────────────────*/
 :focus-visible {
   outline: 2px solid var(--color-accent-700);
