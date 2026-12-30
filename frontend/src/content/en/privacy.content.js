@@ -33,15 +33,16 @@ export const privacyContent = {
     {
       heading: 'Measurement and advertising tools',
       paragraphs: [
-        'We use the TikTok pixel to see how many people reach this site from our ads and how many go on to contact us. This means TikTok, acting as an independent controller, receives data about your browsing and may use it under its own privacy policy, including to show you advertising.',
-        'You can prevent this by blocking third-party cookies in your browser, using private browsing or a blocking extension. The site works normally if you do.',
+        'We count visits with Vercel Web Analytics, the measurement service of the company that hosts this site. It uses no third-party cookies and gives us aggregate data: which pages are viewed, which link brought people here, the country, the device type and from which page WhatsApp, email or the booking page is opened. We do not see who you are or what you write.',
+        'When we have active ads on TikTok, we also use its pixel to see how many people reach this site from our ads and how many go on to contact us. This means TikTok, acting as an independent controller, receives data about your browsing and may use it under its own privacy policy, including to show you advertising.',
+        'You can prevent TikTok’s measurement by blocking third-party cookies in your browser, using private browsing or a blocking extension. The site works normally if you do.',
       ],
     },
     {
       heading: 'Purpose of processing',
       paragraphs: [
         'The data you provide in the form is used solely to contact you, understand your need and offer you an assessment or proposal related to our software development services. We do not sell it to third parties.',
-        'Browsing data is used only to measure how our advertising performs and to improve the site.',
+        'Browsing data is used only to see which content is useful, measure our advertising and improve the site.',
       ],
     },
     {

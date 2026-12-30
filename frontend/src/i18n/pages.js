@@ -112,6 +112,11 @@ export const PAGES = [
     type: 'service',
     paths: { es: '/servicios/desarrollo-de-software-pereira', en: '/en/services/software-development-pereira' },
   },
+  {
+    key: 'calculadora',
+    type: 'calculator',
+    paths: { es: '/calculadora-de-tareas-manuales', en: '/en/manual-task-calculator' },
+  },
 
   /* Las guías solo existen en español: una página puede no tener todos los
      idiomas, y entonces `pathFor` devuelve undefined en los que faltan. */

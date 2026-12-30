@@ -1,4 +1,5 @@
 import { SiteLayout } from '../components/site/SiteLayout.jsx';
+import { CalculatorBand } from '../components/site/CalculatorBand.jsx';
 import { HeroSection } from '../sections/HeroSection.jsx';
 import { CommitmentsSection } from '../sections/CommitmentsSection.jsx';
 import { ProjectsSection } from '../sections/ProjectsSection.jsx';
@@ -15,6 +16,7 @@ export function LandingPage() {
       <CommitmentsSection />
       <ProjectsSection />
       <ServicesSection />
+      <CalculatorBand />
       <MethodologySection />
       <GuaranteesSection />
       <FaqSection />

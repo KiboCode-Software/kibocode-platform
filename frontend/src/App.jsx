@@ -6,6 +6,7 @@ import { LandingPage } from './pages/LandingPage.jsx';
 import { PrivacyPage } from './pages/PrivacyPage.jsx';
 import { ProjectPage } from './pages/ProjectPage.jsx';
 import { ServicePage } from './pages/ServicePage.jsx';
+import { CalculatorPage } from './pages/CalculatorPage.jsx';
 import { ServicesPage } from './pages/ServicesPage.jsx';
 import { GuidePage } from './pages/GuidePage.jsx';
 import { GuidesPage } from './pages/GuidesPage.jsx';
@@ -53,6 +54,8 @@ function Page({ page }) {
       return <ServicePage serviceKey={page.key} />;
     case 'services':
       return <ServicesPage />;
+    case 'calculator':
+      return <CalculatorPage />;
     case 'guides':
       return <GuidesPage />;
     case 'guide':

@@ -17,7 +17,7 @@ export function GuidePage({ guideKey }) {
   const others = guides.filter((item) => item.key !== guideKey);
 
   return (
-    <SiteLayout contact={service.contact}>
+    <SiteLayout contact={service.contact} topic={service.title}>
       <div className="bg-mist">
         <Wrap className="pb-14 pt-6 md:pb-20">
           <Breadcrumb

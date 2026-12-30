@@ -31,7 +31,7 @@ export function LanguageHint() {
   return (
     <aside
       lang={suggested}
-      className="fixed inset-x-4 bottom-4 z-40 flex flex-wrap items-center gap-x-5 rounded-xl bg-night px-5 py-2 text-sm text-white shadow-xl sm:left-auto sm:right-6 sm:max-w-lg"
+      className="fixed inset-x-4 bottom-20 z-40 flex flex-wrap items-center gap-x-5 rounded-xl bg-night px-5 py-2 text-sm text-white shadow-xl sm:left-auto sm:right-6 sm:max-w-lg lg:bottom-4"
     >
       <p>{text}</p>
       <a

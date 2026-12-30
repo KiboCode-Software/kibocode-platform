@@ -110,6 +110,7 @@ El isotipo es `public/logo-mark.svg` (lo usa `ui/Logo.jsx`); `logo.svg` y
 | `/servicios/…` y `/en/services/…` | Página de un servicio |
 | `/servicios` y `/en/services` | Índice de servicios |
 | `/guias` y `/guias/…` | Guías, solo en español |
+| `/calculadora-de-tareas-manuales` y `/en/manual-task-calculator` | Calculadora de horas |
 | `/privacidad` y `/en/privacy` | Aviso de privacidad |
 | `/plataforma` | Plataforma interna (no enlazada desde la landing) |
 | cualquier otra | Página 404 (`404.html`) |
@@ -122,6 +123,13 @@ hace `cleanUrls` (`vercel.json`) y en nginx, `../deploy/nginx.conf`.
 Al entrar a `/plataforma` se consulta `/api/auth/health/`. Si el backend no
 responde, se muestra la pantalla de mantenimiento; cuando vuelve a estar
 activo, el panel aparece sin tocar nada.
+
+## Medición
+
+`lib/visits.js` cuenta visitas y contactos con Vercel Web Analytics, sin cookies.
+Hay que activarlo en el panel del proyecto y solo funciona en `kibocode.lat`. Los
+contactos salen como páginas: `/clic-whatsapp/…`, `/clic-llamada/…`,
+`/clic-correo/…` y `/formulario/…`, seguidas de la página de origen.
 
 ## Seguridad
 

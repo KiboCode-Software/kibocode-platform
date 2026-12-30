@@ -9,8 +9,16 @@ import { useContent, useLanguage } from '../../i18n/LanguageContext.jsx';
  * responde por la empresa: es lo que busca quien aún está decidiendo.
  */
 export function Footer() {
-  const { footerContent, projects, services, guides, guidesPage, contactContent, uiContent } =
-    useContent();
+  const {
+    footerContent,
+    projects,
+    services,
+    guides,
+    guidesPage,
+    calculatorContent,
+    contactContent,
+    uiContent,
+  } = useContent();
   const { language, config } = useLanguage();
   const { legal } = siteConfig;
 
@@ -30,6 +38,7 @@ export function Footer() {
               {project.name}
             </FooterLink>
           ))}
+          <FooterLink href={pathFor('calculadora', language)}>{calculatorContent.crumb}</FooterLink>
           {guides.length > 0 && (
             <FooterLink href={pathFor('guias', language)}>{guidesPage.title}</FooterLink>
           )}
@@ -60,7 +69,7 @@ export function Footer() {
         </Column>
       </Wrap>
 
-      <Wrap className="flex flex-col gap-x-8 border-t border-rule py-5 text-sm text-type-soft sm:flex-row sm:items-center sm:justify-between">
+      <Wrap className="flex flex-col gap-x-8 border-t border-rule pb-24 pt-5 text-sm text-type-soft sm:flex-row sm:items-center sm:justify-between lg:pb-5">
         <p className="py-2">
           © {siteConfig.name}. {footerContent.responsible}: {legal.ownerName}, {legal.country}.
         </p>

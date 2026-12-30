@@ -5,6 +5,7 @@
  * structure and every factual claim.
  */
 export { projects, projectPage } from './projects.content.js';
+export { calculatorContent } from './calculator.content.js';
 export { services, servicePage, servicesPage } from './services.content.js';
 
 /* Las guías son solo en español (ver ../guides.content.js). */
@@ -25,6 +26,8 @@ export const uiContent = {
   homeLabel: 'home',
   skip: 'Skip to content',
   newTab: '(opens in a new tab)',
+  whatsappCta: 'WhatsApp',
+  whatsappTopic: 'Hi KiboCode, I am looking at “{topic}” on your website and would like to ask: ',
   breadcrumb: 'Breadcrumb',
   home: 'Home',
 };

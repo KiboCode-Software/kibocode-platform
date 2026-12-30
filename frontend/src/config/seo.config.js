@@ -80,7 +80,11 @@ function describe(page, language) {
   }
 
   const meta =
-    { services: content.servicesPage, guides: content.guidesPage }[page.type]?.seo ??
+    {
+      services: content.servicesPage,
+      guides: content.guidesPage,
+      calculator: content.calculatorContent,
+    }[page.type]?.seo ??
     META[page.key][language];
 
   return {

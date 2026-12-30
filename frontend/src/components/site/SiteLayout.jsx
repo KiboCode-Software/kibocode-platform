@@ -1,11 +1,19 @@
 import { Navbar } from './Navbar.jsx';
 import { Footer } from './Footer.jsx';
+import { WhatsAppButton } from './WhatsAppButton.jsx';
 import { LanguageHint } from './LanguageHint.jsx';
 import { useContent } from '../../i18n/LanguageContext.jsx';
 
-/** Marco común de las páginas públicas. `contact` cambia el botón principal. */
-export function SiteLayout({ contact, children }) {
-  const { uiContent } = useContent();
+/**
+ * Marco común de las páginas públicas. `contact` cambia el botón principal y
+ * `topic` es de qué trata la página: va en el mensaje de WhatsApp. El botón
+ * flotante se quita donde taparía los campos.
+ */
+export function SiteLayout({ contact, topic, floatingButton = true, children }) {
+  const { uiContent, contactContent } = useContent();
+  const message =
+    contact?.message ??
+    (topic ? uiContent.whatsappTopic.replace('{topic}', topic) : contactContent.directMessage);
 
   return (
     <>
@@ -18,6 +26,7 @@ export function SiteLayout({ contact, children }) {
       <Navbar contact={contact} />
       <main id="contenido">{children}</main>
       <Footer />
+      {floatingButton && <WhatsAppButton message={message} />}
       <LanguageHint />
     </>
   );

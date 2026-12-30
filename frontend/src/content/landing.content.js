@@ -6,6 +6,7 @@
  * comprobar. Nada de cifras de resultados hasta tener clientes que las avalen.
  */
 export { projects, projectPage } from './projects.content.js';
+export { calculatorContent } from './calculator.content.js';
 export { services, servicePage, servicesPage } from './services.content.js';
 export { guides, guidesPage } from './guides.content.js';
 
@@ -24,6 +25,8 @@ export const uiContent = {
   homeLabel: 'inicio',
   skip: 'Saltar al contenido',
   newTab: '(se abre en otra pestaña)',
+  whatsappCta: 'WhatsApp',
+  whatsappTopic: 'Hola KiboCode, estoy viendo «{topic}» en su página y quiero preguntar: ',
   breadcrumb: 'Ruta de navegación',
   home: 'Inicio',
 };

@@ -41,6 +41,10 @@ export function buildStructuredData(page) {
     );
   }
 
+  if (page.type === 'calculator') {
+    graph.push(webApplication(page), breadcrumb(page, content.calculatorContent.crumb, content));
+  }
+
   if (page.type === 'guides') {
     graph.push(
       itemList(page, content.guides),
@@ -169,6 +173,21 @@ function faq(page, items) {
       name: item.question,
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
+  };
+}
+
+function webApplication(page) {
+  return {
+    '@type': 'WebApplication',
+    '@id': `${absolute(page.path)}#calculadora`,
+    name: page.title.split(' | ')[0],
+    description: page.description,
+    url: absolute(page.path),
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    inLanguage: LANGUAGES[page.lang].htmlLang,
+    provider: { '@id': ORGANIZATION },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
 }
 

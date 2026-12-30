@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { whatsappUrl } from '../config/site.config.js';
 import { registrarContacto } from '../lib/tiktok-pixel.js';
+import { trackContact } from '../lib/visits.js';
 import { useContent } from '../i18n/LanguageContext.jsx';
 
 const INITIAL_VALUES = { name: '', company: '', message: '', consent: false };
@@ -29,6 +30,7 @@ export function useContactForm() {
     // La conversión se registra antes de abrir WhatsApp: es lo que permite al
     // optimizador de TikTok aprender qué anuncios traen clientes reales.
     registrarContacto();
+    trackContact('formulario');
 
     const url = whatsappUrl(buildWhatsappMessage(values, whatsappMessage));
     // Sin 'noopener' en las opciones: con él, `window.open` devuelve siempre

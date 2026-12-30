@@ -1,5 +1,6 @@
 import { SiteLayout } from '../components/site/SiteLayout.jsx';
 import { Breadcrumb } from '../components/site/Breadcrumb.jsx';
+import { CalculatorBand } from '../components/site/CalculatorBand.jsx';
 import { ContactBand } from '../components/site/ContactBand.jsx';
 import { GuideList } from '../components/site/GuideList.jsx';
 import { Questions } from '../components/site/Questions.jsx';
@@ -11,6 +12,9 @@ import { Wrap } from '../components/site/Wrap.jsx';
 import { pathFor } from '../i18n/pages.js';
 import { whatsappUrl } from '../config/site.config.js';
 import { useContent, useLanguage } from '../i18n/LanguageContext.jsx';
+
+/** Servicios que resuelven trabajo manual, donde la calculadora viene al caso. */
+const CALCULATOR_SERVICES = ['automatizacion', 'gestion'];
 
 /**
  * Página de un servicio. Los de software cuentan qué incluyen y cuándo
@@ -39,7 +43,7 @@ export function ServicePage({ serviceKey }) {
   const serviceGuides = guides.filter((guide) => guide.service === serviceKey);
 
   return (
-    <SiteLayout contact={service.contact}>
+    <SiteLayout contact={service.contact} topic={service.title}>
       <div className="bg-mist">
         <Wrap className="pb-16 pt-6 md:pb-24">
           <Breadcrumb
@@ -114,7 +118,9 @@ export function ServicePage({ serviceKey }) {
         </Wrap>
       </section>
 
-      <section className="py-20">
+      {CALCULATOR_SERVICES.includes(serviceKey) && <CalculatorBand />}
+
+      <section className="border-t border-rule py-20">
         <Wrap>
           <h2 className="display text-3xl font-semibold text-type">{servicePage.otherTitle}</h2>
           <div className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-3">

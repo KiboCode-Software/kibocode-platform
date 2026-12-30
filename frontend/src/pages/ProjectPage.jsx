@@ -17,7 +17,7 @@ export function ProjectPage({ projectKey }) {
   const [cover, ...gallery] = project.shots;
 
   return (
-    <SiteLayout>
+    <SiteLayout topic={project.name}>
       <div className="bg-mist">
         <Wrap className="pb-14 pt-6 md:pb-20">
           <Breadcrumb

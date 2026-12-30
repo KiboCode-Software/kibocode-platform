@@ -28,7 +28,7 @@ export const siteConfig = {
   legal: {
     ownerName: 'Juan Manuel Colorado Duque',
     country: 'Colombia',
-    lastUpdated: { es: '15 de agosto de 2026', en: 'August 15, 2026' },
+    lastUpdated: { es: '30 de diciembre de 2026', en: 'December 30, 2026' },
   },
 };
 
