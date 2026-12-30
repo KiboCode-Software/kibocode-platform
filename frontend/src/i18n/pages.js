@@ -36,6 +36,30 @@ export const PAGES = [
     },
   },
   {
+    key: 'web',
+    type: 'service',
+    paths: {
+      es: '/servicios/paginas-web-y-tiendas-en-linea',
+      en: '/en/services/websites-and-online-stores',
+    },
+  },
+  {
+    key: 'apps',
+    type: 'service',
+    paths: {
+      es: '/servicios/aplicaciones-android-y-escritorio',
+      en: '/en/services/android-and-desktop-apps',
+    },
+  },
+  {
+    key: 'chatbots',
+    type: 'service',
+    paths: {
+      es: '/servicios/chatbots-y-asistentes-ia',
+      en: '/en/services/ai-chatbots-and-assistants',
+    },
+  },
+  {
     key: 'automatizacion',
     type: 'service',
     paths: {
@@ -58,6 +82,14 @@ export const PAGES = [
     paths: {
       es: '/servicios/mantenimiento-de-computadores-pereira-dosquebradas',
       en: '/en/services/computer-maintenance-pereira-dosquebradas',
+    },
+  },
+  {
+    key: 'soporte',
+    type: 'service',
+    paths: {
+      es: '/servicios/soporte-tecnico-empresas-pereira-dosquebradas',
+      en: '/en/services/it-support-pereira-dosquebradas',
     },
   },
 

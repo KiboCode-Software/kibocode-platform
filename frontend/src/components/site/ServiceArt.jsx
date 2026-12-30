@@ -15,9 +15,13 @@ const PALE = '#efe7fc';
 
 const ART = {
   medida: { background: VIOLET, Drawing: Fitting },
+  web: { background: '#dccbfa', Drawing: Storefront },
+  apps: { background: BRAND, Drawing: TwoScreens },
+  chatbots: { background: NIGHT, Drawing: Conversation },
   automatizacion: { background: NIGHT, Drawing: Flow },
   gestion: { background: '#dccbfa', Drawing: OnePlace },
   mantenimiento: { background: BRAND, Drawing: Repair },
+  soporte: { background: VIOLET, Drawing: Calendar },
 };
 
 export function ServiceArt({ service, className = '' }) {
@@ -181,6 +185,140 @@ function Repair() {
           <rect x="362" y={y + 19} width="58" height="6" rx="3" fill={LIGHT} />
         </g>
       ))}
+    </>
+  );
+}
+
+/** Web y tienda: el escaparate con su toldo, dentro del navegador. */
+function Storefront() {
+  const stripes = [0, 1, 2, 3, 4, 5, 6];
+
+  return (
+    <>
+      <rect x="120" y="46" width="400" height="300" rx="14" fill="#fff" />
+      <path d="M120 60a14 14 0 0 1 14-14h372a14 14 0 0 1 14 14v18H120z" fill={NIGHT} />
+      <rect x="140" y="57" width="150" height="10" rx="5" fill={VIOLET} />
+      {stripes.map((index) => (
+        <path
+          key={index}
+          d={`M${148 + index * 49.2} 96h49.200v26a24.6 24.6 0 0 1-49.2 0z`}
+          fill={index % 2 ? LIGHT : VIOLET}
+        />
+      ))}
+      {[148, 268, 388].map((x, index) => (
+        <g key={x} className={index === 1 ? 'arte-producto' : undefined}>
+          <rect x={x} y="166" width="104" height="112" rx="10" fill={index === 1 ? NIGHT : PALE} />
+          <rect x={x + 14} y="222" width="52" height="8" rx="4" fill={index === 1 ? '#fff' : NIGHT} />
+          <rect x={x + 14} y="240" width="76" height="24" rx="7" fill={index === 1 ? BRAND : LIGHT} />
+        </g>
+      ))}
+      <circle cx="200" cy="194" r="15" fill={BRAND} />
+      <path d="M305 209v-24h30v24zM312 185a8 8 0 0 1 16 0" fill="none" stroke={LIGHT} strokeWidth="5" strokeLinejoin="round" />
+      <path d="m440 178 16 30h-32z" fill={VIOLET} />
+    </>
+  );
+}
+
+/** Aplicaciones: la misma lista en el computador y en el celular. */
+function TwoScreens() {
+  return (
+    <>
+      <rect x="104" y="58" width="330" height="204" rx="14" fill="#fff" />
+      <path d="M104 72a14 14 0 0 1 14-14h54v204h-54a14 14 0 0 1-14-14z" fill={NIGHT} />
+      {[84, 112, 140].map((y) => (
+        <rect key={y} x="122" y={y} width="32" height="10" rx="5" fill={y === 84 ? BRAND : VIOLET} />
+      ))}
+      {[84, 128, 172, 216].map((y) => (
+        <g key={y}>
+          <rect x="192" y={y} width="22" height="22" rx="6" fill={LIGHT} />
+          <rect x="226" y={y + 2} width="96" height="8" rx="4" fill={NIGHT} />
+          <rect x="226" y={y + 15} width="62" height="6" rx="3" fill={LIGHT} />
+        </g>
+      ))}
+      <g className="arte-celular">
+        <rect x="392" y="46" width="138" height="232" rx="24" fill={NIGHT} />
+        <rect x="402" y="56" width="118" height="212" rx="15" fill="#fff" />
+        <rect x="443" y="64" width="36" height="7" rx="3.5" fill={NIGHT} />
+        {[88, 128, 168].map((y) => (
+          <g key={y}>
+            <rect x="414" y={y} width="22" height="22" rx="6" fill={LIGHT} />
+            <rect x="444" y={y + 2} width="60" height="8" rx="4" fill={NIGHT} />
+            <rect x="444" y={y + 15} width="40" height="6" rx="3" fill={LIGHT} />
+          </g>
+        ))}
+        <rect x="414" y="222" width="94" height="30" rx="9" fill={VIOLET} />
+        <path d="m452 237 7 7 13-14" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </>
+  );
+}
+
+/** Chatbots: llega una pregunta y el asistente contesta con un documento. */
+function Conversation() {
+  return (
+    <>
+      <path d="M118 62h196a16 16 0 0 1 16 16v38a16 16 0 0 1-16 16H140l-24 20v-20a14 14 0 0 1-14-14V78a16 16 0 0 1 16-16z" fill="#fff" />
+      <rect x="124" y="82" width="162" height="9" rx="4.5" fill={NIGHT} />
+      <rect x="124" y="103" width="104" height="9" rx="4.5" fill={LIGHT} />
+
+      <path d="M282 160h196a16 16 0 0 1 16 16v66a16 16 0 0 1-16 16H282a16 16 0 0 1-16-16v-66a16 16 0 0 1 16-16z" fill={VIOLET} />
+      <rect x="284" y="178" width="46" height="62" rx="6" fill="#fff" />
+      <rect x="292" y="190" width="30" height="6" rx="3" fill={BRAND} />
+      <rect x="292" y="203" width="22" height="5" rx="2.5" fill={LIGHT} />
+      <rect x="292" y="214" width="26" height="5" rx="2.5" fill={LIGHT} />
+      <rect x="348" y="184" width="124" height="9" rx="4.5" fill="#fff" />
+      <rect x="348" y="205" width="92" height="9" rx="4.5" fill={LIGHT} />
+      <rect x="348" y="226" width="108" height="9" rx="4.5" fill={LIGHT} />
+
+      <path d="M527 172v-16" stroke={LIGHT} strokeWidth="4" strokeLinecap="round" />
+      <circle cx="527" cy="152" r="6" fill={BRAND} />
+      <rect x="504" y="172" width="46" height="40" rx="13" fill={LIGHT} />
+      <circle cx="518" cy="191" r="4.5" fill={NIGHT} />
+      <circle cx="536" cy="191" r="4.5" fill={NIGHT} />
+
+      <g className="arte-escribiendo" fill={LIGHT}>
+        <circle cx="124" cy="222" r="8" />
+        <circle cx="150" cy="222" r="8" />
+        <circle cx="176" cy="222" r="8" />
+      </g>
+    </>
+  );
+}
+
+/** Soporte mensual: el calendario con las visitas hechas y la siguiente. */
+function Calendar() {
+  const days = Array.from({ length: 20 }, (_, index) => ({
+    x: 176 + (index % 5) * 60,
+    y: 124 + Math.floor(index / 5) * 38,
+    index,
+  }));
+
+  return (
+    <>
+      <rect x="150" y="50" width="340" height="230" rx="16" fill="#fff" />
+      <path d="M150 66a16 16 0 0 1 16-16h308a16 16 0 0 1 16 16v38H150z" fill={NIGHT} />
+      <rect x="176" y="72" width="104" height="11" rx="5.5" fill={LIGHT} />
+      <path d="M212 38v26M428 38v26" stroke={LIGHT} strokeWidth="9" strokeLinecap="round" />
+      {days.map(({ x, y, index }) => {
+        const done = index === 1 || index === 8;
+        const next = index === 17;
+        return (
+          <g key={index} className={next ? 'arte-visita' : undefined}>
+            <rect x={x} y={y} width="48" height="28" rx="7" fill={done ? VIOLET : next ? BRAND : PALE} />
+            {done && (
+              <path
+                d={`m${x + 16} ${y + 14} 6 6 11-12`}
+                fill="none"
+                stroke="#fff"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            )}
+            {next && <circle cx={x + 24} cy={y + 14} r="5" fill="#fff" />}
+          </g>
+        );
+      })}
     </>
   );
 }

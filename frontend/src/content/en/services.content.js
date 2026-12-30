@@ -40,6 +40,148 @@ export const services = [
     project: 'divinity',
   },
   {
+    key: 'web',
+    title: 'Websites and online stores',
+    summary:
+      'Websites to present your business and stores to sell online, with payments and a presence on Google.',
+    seo: {
+      title: 'Websites and online stores for businesses | KiboCode',
+      description:
+        'We design websites and online stores with payments through Wompi, Bold, Mercado Pago or PayU, and we work on your SEO and Google Maps listing.',
+    },
+    lead:
+      'We build your website or store, connect it to your payments and prepare it to be found on Google.',
+    groups: [
+      {
+        title: 'Websites',
+        note: 'So people get to know you and get in touch.',
+        items: [
+          'Your own design, adapted to phones',
+          'WhatsApp button and contact form',
+          'A page for each service you offer',
+        ],
+      },
+      {
+        title: 'Online stores',
+        note: 'So you can sell without relying on messages.',
+        items: [
+          'Catalogue, cart and orders',
+          'Payments with Wompi, Bold, Mercado Pago or PayU',
+          'A panel to change products and prices',
+        ],
+      },
+      {
+        title: 'Presence on Google',
+        note: 'So people who are already searching can find you.',
+        items: [
+          'SEO: structure, copy and speed',
+          'Your business listing on Google Maps',
+          'Google Search Console set-up and follow-up',
+        ],
+      },
+      {
+        title: 'Website maintenance',
+        note: 'Even if someone else built it.',
+        items: [
+          'Updates and backups',
+          'Bug fixes',
+          'Changes to copy, images and sections',
+        ],
+      },
+    ],
+    questions: [
+      {
+        question: 'What do I need to get started?',
+        answer:
+          'Tell us what you sell and to whom. If you have a logo, photos and copy, we use them; if not, we work out with you what is needed and set it out in the proposal.',
+      },
+      {
+        question: 'Do you guarantee first place on Google?',
+        answer:
+          'No, and nobody can: Google decides the ranking. What we do is build the site properly and work on the searches that matter to you.',
+      },
+      {
+        question: 'Are there costs besides development?',
+        answer:
+          'Yes. The domain, the hosting and the payment gateway fee are charged by each provider. We explain them before starting.',
+      },
+    ],
+  },
+  {
+    key: 'apps',
+    title: 'Android and desktop apps',
+    summary: 'Apps for your team’s or your customers’ phones, and programs for the computer.',
+    seo: {
+      title: 'Android and desktop app development | KiboCode',
+      description:
+        'We develop Android apps and desktop programs tailored to your business and connected to the systems you already use.',
+    },
+    lead: 'We develop the app your team or your customers will use, on their phone or computer.',
+    includes: [
+      'Android apps for customers or field teams',
+      'Desktop programs that work offline',
+      'Connection to your system, your store or your database',
+      'Use of the phone’s camera, location or notifications',
+    ],
+    fits: [
+      'Your team works on the road and writes on paper what someone types up later.',
+      'You need to keep working when the internet goes down.',
+      'The app will be used every day, not once a month.',
+    ],
+    notFits:
+      'If you only want to show information or take an occasional order, a website costs less and nobody has to install anything.',
+    questions: [
+      {
+        question: 'Do you also build iPhone apps?',
+        answer:
+          'Not for now: we develop for Android and for computers. If you also need to reach iPhone users, a web platform works on any phone.',
+      },
+      {
+        question: 'Do you publish it on Google Play?',
+        answer:
+          'We can take care of it when it is in the scope. The account is in your name and Google reviews every app before approving it.',
+      },
+    ],
+    project: 'nucleo',
+  },
+  {
+    key: 'chatbots',
+    title: 'Chatbots and AI assistants',
+    summary: 'They reply on WhatsApp or on your website, using your company’s information.',
+    seo: {
+      title: 'AI chatbots for WhatsApp and websites | KiboCode',
+      description:
+        'We build chatbots for WhatsApp and websites, and AI assistants that answer with your company’s information and hand over to a person when needed.',
+    },
+    lead:
+      'We build assistants that answer the usual questions and pass your team the conversations that need a person.',
+    includes: [
+      'Chatbot for WhatsApp or for your website',
+      'Assistants that answer from your documents, prices and policies',
+      'Collection of details, orders or appointment requests',
+      'Handover to a person when the assistant does not know the answer',
+    ],
+    fits: [
+      'You answer the same questions every day.',
+      'People write after hours and by the time you reply they have bought elsewhere.',
+      'Your team loses time looking for information in internal documents.',
+    ],
+    notFits:
+      'If you get few messages or every case is different, you are better off replying in person.',
+    questions: [
+      {
+        question: 'Can the assistant make mistakes?',
+        answer:
+          'Yes, like any AI system. That is why we limit its answers to information you approve, test it with real questions and keep the handover to a person close at hand.',
+      },
+      {
+        question: 'Are there monthly costs?',
+        answer:
+          'There may be: WhatsApp and AI providers charge by usage. We estimate them with you before starting, based on how many messages you receive.',
+      },
+    ],
+  },
+  {
     key: 'automatizacion',
     title: 'Process automation',
     summary:
@@ -174,6 +316,64 @@ export const services = [
       label: 'Message us on WhatsApp',
       message:
         'Hi KiboCode, I need maintenance for a computer. I am in (Pereira or Dosquebradas) and the problem is: ',
+    },
+  },
+  {
+    key: 'soporte',
+    title: 'Monthly IT support for companies',
+    area: 'Only in Pereira and Dosquebradas, Colombia',
+    cities: ['Pereira', 'Dosquebradas'],
+    summary:
+      'A monthly plan that keeps your company’s computers up to date and gives you someone to call.',
+    seo: {
+      title: 'IT support for companies in Pereira and Dosquebradas',
+      description:
+        'Monthly IT support for companies in Pereira and Dosquebradas, Colombia: computer maintenance, fault handling and help for your team.',
+    },
+    lead:
+      'We look after your company’s computers every month, so that a fault does not stop the work.',
+    groups: [
+      {
+        title: 'What the plan covers',
+        note: 'The details are adapted to your company and put in writing.',
+        items: [
+          'Scheduled preventive maintenance',
+          'Fault diagnosis and handling',
+          'Software installation and updates',
+          'Help for your team with day-to-day problems',
+        ],
+      },
+      {
+        title: 'It makes sense if…',
+        note: 'Designed for companies without an IT department.',
+        items: [
+          'When a computer fails, you do not know who to call.',
+          'Several people’s work depends on their computers.',
+          'You prefer a monthly fee to paying for each emergency separately.',
+        ],
+      },
+    ],
+    questions: [
+      {
+        question: 'Which cities is it available in?',
+        answer:
+          'Only in Pereira and Dosquebradas, in Risaralda, Colombia. Our software services are provided remotely, wherever you are.',
+      },
+      {
+        question: 'What does the price depend on?',
+        answer:
+          'On how many computers you have, their condition and what you want to include. We review it with you and give you a monthly price before starting.',
+      },
+      {
+        question: 'I only need one computer fixed. Do I have to pay for a plan?',
+        answer: 'No. For a one-off case there is our computer maintenance service.',
+      },
+    ],
+    contact: {
+      title: 'Tell us how many computers your company has',
+      label: 'Message us on WhatsApp',
+      message:
+        'Hi KiboCode, I would like information about monthly IT support. My company is in (Pereira or Dosquebradas) and the number of computers is: ',
     },
   },
 ];

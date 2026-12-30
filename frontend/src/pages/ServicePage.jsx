@@ -33,7 +33,10 @@ export function ServicePage({ serviceKey }) {
     { title: servicePage.fitsTitle, items: service.fits },
   ];
   const project = projects.find((item) => item.key === service.project);
-  const others = services.filter((item) => item.key !== serviceKey);
+  /* Los tres siguientes de la lista, dando la vuelta al llegar al final. El pie
+     de página ya enlaza todos. */
+  const position = services.indexOf(service);
+  const others = [1, 2, 3].map((step) => services[(position + step) % services.length]);
 
   return (
     <SiteLayout contact={service.contact}>
