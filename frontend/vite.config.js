@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import preact from '@preact/preset-vite';
 import tailwindcss from '@tailwindcss/vite';
 
 import { seoPlugin } from './vite-seo-plugin.js';
@@ -15,7 +15,11 @@ const apiProxy = {
 };
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), seoPlugin()],
+  // El código importa de `react`; el preset lo resuelve con Preact, que hace lo
+  // mismo con una fracción del peso.
+  plugins: [preact(), tailwindcss(), seoPlugin()],
+  // Lo lee el pre-renderizado para saber qué precargar, y luego lo borra.
+  build: { manifest: true },
   server: { proxy: apiProxy },
   preview: { proxy: apiProxy },
 });

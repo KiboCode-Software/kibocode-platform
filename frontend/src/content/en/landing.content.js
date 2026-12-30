@@ -1,185 +1,138 @@
 /**
  * English copy for the landing page.
  *
- * Adapted, not translated word for word: the Spanish version leans on turns
- * of phrase that fall flat in English. What is kept identical is the
+ * Adapted, not translated word for word. What is kept identical is the
  * structure and every factual claim.
  */
+export { projects, projectPage } from './projects.content.js';
+export { calculatorContent } from './calculator.content.js';
+export { services, servicePage, servicesPage } from './services.content.js';
+
+/* Las guías son solo en español (ver ../guides.content.js). */
+export const guides = [];
+
 export const navLinks = [
-  { label: 'Services', href: '#services' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Method', href: '#method' },
-  { label: 'Why KiboCode', href: '#why-us' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Services', href: '#services' },
+  { label: 'Process', href: '#process' },
+  { label: 'Guarantees', href: '#guarantees' },
+  { label: 'Questions', href: '#questions' },
 ];
 
+export const uiContent = {
+  cta: 'Book a free assessment',
+  menuOpen: 'Open menu',
+  menuClose: 'Close menu',
+  homeLabel: 'home',
+  skip: 'Skip to content',
+  newTab: '(opens in a new tab)',
+  whatsappCta: 'WhatsApp',
+  whatsappTopic: 'Hi KiboCode, I am looking at “{topic}” on your website and would like to ask: ',
+  breadcrumb: 'Breadcrumb',
+  home: 'Home',
+};
+
 export const footerContent = {
-  tagline: 'Custom software engineering.',
+  tagline: 'Custom software for companies. Based in Colombia, working remotely with any country.',
+  projects: 'Projects',
+  services: 'Services',
+  allServices: 'All services',
+  contact: 'Contact',
   privacy: 'Privacy Notice',
+  responsible: 'Responsible',
 };
 
 export const heroContent = {
-  title: 'Custom software that turns hours of manual work into profit.',
+  title: 'Custom software so your company can stop working by hand',
   subtitle:
-    "We don't sell templates or off-the-shelf licences. We study how your company actually operates and build the systems that remove bottlenecks, automate the repetitive work and give you real control of the business. We work fully remote, with clients in any country.",
-  primaryCta: { label: 'Book a free assessment', href: '#contact' },
-  secondaryCta: { label: 'See how we work', href: '#method' },
-  terminal: {
-    label: 'kibocode — production',
-    prompt: '$ kibo deploy --production',
-    lines: [
-      '✓ Inventory sync connected',
-      '✓ 1,240 orders migrated without errors',
-      '✓ Automated reports: enabled',
-      '→ Manual data entry time: −70%',
-      'System live. Operations under control.',
-    ],
-  },
-  stats: [
-    { value: '−70%', label: 'less time on repetitive tasks after automation' },
-    { value: '< 24 h', label: 'response time to every message, always' },
-    { value: '100%', label: 'of the code is yours — no locked-in licences' },
-    { value: '0', label: 'middlemen between you and whoever builds it' },
-  ],
+    'We study how your business runs and build the system it is missing. You talk directly to the person who codes it, and the code is yours.',
+  primaryCta: 'Book a free assessment',
+  secondaryCta: { label: 'See projects', href: '#projects' },
+  shotCaption: 'Divinity, our platform for gyms. Demo data.',
 };
 
-export const problemsContent = {
-  id: 'problems',
-  eyebrow: 'Sound familiar?',
-  title: 'These problems cost your company money every single day.',
-  items: [
-    {
-      title: 'Your operation runs on spreadsheets',
-      description:
-        'Duplicate versions, broken formulas and nobody sure which file is the right one. The information exists, but it is useless for making decisions.',
-    },
-    {
-      title: 'Your team enters the same data twice, or three times',
-      description:
-        'From email to spreadsheet, spreadsheet to system, system to report. Hours of valuable people doing copy-and-paste work.',
-    },
-    {
-      title: 'Your systems do not talk to each other',
-      description:
-        'Invoicing on one side, inventory on another, sales in a chat app. Every island of information is a source of errors and rework.',
-    },
-    {
-      title: 'You find out the numbers at month end',
-      description:
-        'Margin, real stock, receivables. By the time the figure arrives, the decision that depended on it was already made blind.',
-    },
-  ],
-  closing:
-    'Every one of these is solved with well-built software. And every day they go unsolved costs hours, errors and margin.',
+export const commitments = [
+  { title: 'Fixed quote', text: 'You know the price before we start.' },
+  { title: 'Progress every week', text: 'You see the system running, not reports.' },
+  { title: 'Code 100% yours', text: 'No licence fees to use your own system.' },
+  { title: 'Reply within 24 business hours', text: 'From whoever builds it, no middlemen.' },
+];
+
+export const projectsContent = {
+  id: 'projects',
+  title: 'What we have built',
+  subtitle: 'Our own products, from start to finish. Two of them you can try right now.',
 };
 
 export const servicesContent = {
   id: 'services',
-  eyebrow: 'What we build',
-  title: 'Three ways to attack the problem, one goal: stop your operation depending on manual effort.',
-  items: [
-    {
-      title: 'Custom development',
-      problem:
-        'Off-the-shelf software forces you to bend your operation to the tool — and whatever does not fit gets handled by hand.',
-      description:
-        'Client portals, quoting tools, web platforms and PWAs built around your real process, not somebody else’s.',
-      result: 'The system adapts to your business. Not the other way round.',
-    },
-    {
-      title: 'Process automation',
-      problem:
-        'Manual data entry, copying between systems, reports assembled by hand every week.',
-      description:
-        'We connect your tools through their APIs, keep data in sync across systems and turn hours of reporting into reports that build themselves.',
-      result: 'Hours recovered every week, data-entry errors down to zero.',
-    },
-    {
-      title: 'Management systems (ERP / CRM)',
-      problem:
-        'Inventory, clients and operations scattered across files and inside the heads of two or three key people.',
-      description:
-        'One place for inventory, clients and operations, with real-time data and role-based access.',
-      result: 'Decisions based on today’s numbers, not last month’s.',
-    },
-  ],
-};
-
-export const projectsContent = {
-  id: 'projects',
-  eyebrow: 'Selected work',
-  title: 'Thoughtful software, built for everyday work.',
-  subtitle: 'A look at what we build at KiboCode: useful products, carefully made and ready to use.',
-  project: {
-    name: 'Núcleo',
-    category: 'Desktop app · Windows',
-    description:
-      'An app to organize your work or study day. Bring tasks, deadlines, focus sessions and useful tools together so everything can move forward in one place.',
-    features: ['Work and study modes', 'Works offline', 'Your data stays on your PC'],
-    image: 'https://nucleo.kibocode.lat/assets/shots/entregas-1200.webp',
-    imageAlt: 'Núcleo organizes upcoming deadlines and the week in a timeline.',
-    url: 'https://nucleo.kibocode.lat',
-    linkLabel: 'Explore Núcleo',
-  },
+  title: 'How we can help',
+  subtitle: 'From the system that runs your business to the computer you use it on.',
 };
 
 export const methodologyContent = {
-  id: 'method',
-  eyebrow: 'How we work',
-  title: 'No black boxes: you know what is being built, when and why.',
+  id: 'process',
+  title: 'How we work',
+  subtitle: 'Three stages. Each one gives you something concrete to review.',
+  deliverableLabel: 'You get',
   steps: [
     {
-      number: '01',
-      title: 'Discovery & architecture',
+      title: 'Assessment and proposal',
       description:
-        'We sit down with your actual operation: where time is lost, where errors appear, which processes hurt most. The system design comes out of that.',
-      deliverable: 'You get: a process map, a technical proposal and a fixed quote.',
+        'We go over where time is lost and where errors appear. The system design comes out of that.',
+      deliverable: 'A process map, a technical proposal and a fixed quote.',
     },
     {
-      number: '02',
-      title: 'Development & testing',
+      title: 'Development in stages',
       description:
-        'Modular build with working deliveries along the way. Continuous testing against your real data, not laboratory demos.',
-      deliverable: 'You get: working progress every week, not promises.',
+        'We build in parts and test them with real cases from your operation. If something does not fit, it gets fixed in time.',
+      deliverable: 'Working progress every week.',
     },
     {
-      number: '03',
-      title: 'Deployment & scale',
+      title: 'Launch and support',
       description:
-        'Go-live on secure cloud infrastructure, training for your team and support afterwards. The system grows as your company does.',
-      deliverable: 'You get: a live system, a trained team and direct support.',
+        'We put the system live, train your team and fix any errors that appear during the agreed period, at no cost.',
+      deliverable: 'Source code, access, documentation and a signed handover.',
     },
   ],
 };
 
-export const valuePropsContent = {
-  id: 'why-us',
-  eyebrow: 'Why KiboCode',
-  title: 'What we sign with you, we honour in the code.',
+export const guaranteesContent = {
+  id: 'guarantees',
+  title: 'What protects you, in writing',
+  subtitle:
+    'Hiring software developers is scary when you do not know what you will get. So we sign it before we start.',
   items: [
     {
-      title: 'The code is yours',
-      description:
-        'We hand over complete, documented source code. If tomorrow you want to continue with another team, you can. We work to keep you for the results, not through dependency.',
+      title: 'A contract with scope and price',
+      text: 'What gets built, what is left out, what it costs and when it is due.',
     },
     {
-      title: 'We talk business, not jargon',
-      description:
-        'You speak directly with whoever builds your system, with no account managers in between. Every decision is explained in terms of time and money, not acronyms.',
+      title: 'Confidentiality agreement',
+      text: 'We can sign it before the assessment. It protects your information even if you never hire us.',
     },
     {
-      title: 'If software is not the answer, we say so',
-      description:
-        'Every line of code should serve a profit or time-saving goal. If your problem is solved by changing a process rather than building software, we tell you at the assessment stage — at no cost.',
+      title: 'Code ownership',
+      text: 'On final payment, the code written for you becomes yours. You can continue with another team whenever you like.',
+    },
+    {
+      title: 'Support included',
+      text: 'After handover we fix errors at no cost for the period set in the contract.',
+    },
+    {
+      title: 'A clear way out',
+      text: 'If you decide to stop, you pay only for the work done so far and keep the progress.',
+    },
+    {
+      title: 'An honest answer',
+      text: 'If your problem can be solved without software, we tell you at the assessment.',
     },
   ],
 };
 
 export const faqContent = {
-  id: 'faq',
-  eyebrow: 'Frequently asked',
-  title: 'What every client asks before starting.',
+  id: 'questions',
+  title: 'Frequently asked questions',
   items: [
     {
       question: 'How much does a project cost?',
@@ -204,27 +157,31 @@ export const faqContent = {
     {
       question: 'What happens after launch?',
       answer:
-        'We do not disappear. We provide support, monitor the system in production and evolve it as your operation needs. Deployment is where the operation starts, not where the project ends.',
+        'The contract includes a support period at no cost to fix errors. After that you can agree a monthly maintenance plan, ask for one-off changes or carry on by yourself: you have the code and the documentation.',
+    },
+    {
+      question: 'Do you work with companies in other countries?',
+      answer:
+        'Yes. We are based in Colombia and work remotely, in Spanish and English. Meetings are by video call and you review progress online.',
+    },
+    {
+      question: 'How do you look after my company’s information?',
+      answer:
+        'We can sign a confidentiality agreement before you share the details. In the system itself, each person signs in with their own account and sees only what their role allows.',
     },
   ],
 };
 
 export const contactContent = {
   id: 'contact',
-  eyebrow: 'Let’s start',
-  title: 'Tell us what is costing you time or money.',
+  title: 'Tell us what is taking up your time',
   subtitle:
-    'That is enough for a first assessment. Fill in these three fields and the message opens straight in WhatsApp, ready to send.',
-  assurances: [
-    'Free initial assessment, no commitment',
-    'Reply within 24 business hours',
-    'If software is not the answer to your problem, we say so',
-  ],
+    'The assessment is free, with no commitment. When you send, WhatsApp opens with your message ready.',
   fields: {
     name: { label: 'Name', placeholder: 'Your full name' },
     company: { label: 'Company', placeholder: 'Your company' },
     message: {
-      label: 'Brief description of the project or need',
+      label: 'What do you need to solve?',
       placeholder: 'e.g. "We enter orders by hand and lose hours every week…"',
     },
   },
@@ -239,9 +196,19 @@ export const contactContent = {
   },
 
   submitLabel: 'Send via WhatsApp',
-  preferenceForm: 'Prefer to skip the form?',
+  preferenceForm: 'Or contact us directly',
   replyNote: 'We reply within 24 business hours.',
-  scheduleLabel: 'Or book a 30-minute call',
-  whatsappLabel: 'Message us directly on WhatsApp Business',
+  emailLabel: 'Email',
+  scheduleLabel: 'Book a 30-minute call',
+  whatsappLabel: 'WhatsApp',
+  directMessage: "Hi, I'm interested in starting a project with KiboCode.",
   successMessage: 'WhatsApp is open with your message ready — just hit send.',
+};
+
+export const notFoundContent = {
+  pageTitle: 'Page not found | KiboCode',
+  eyebrow: 'Error 404',
+  title: 'This page does not exist.',
+  text: 'The link may be mistyped, or the page may have moved.',
+  homeLabel: 'Back to home',
 };

@@ -1,5 +1,6 @@
-import { LANGUAGES, LANGUAGE_CODES, stripPrefix } from '../../i18n/languages.js';
-import { setPreferredLanguage } from '../../i18n/useLanguageRedirect.js';
+import { LANGUAGES, LANGUAGE_CODES } from '../../i18n/languages.js';
+import { resolvePath } from '../../i18n/pages.js';
+import { setPreferredLanguage } from '../../i18n/preferredLanguage.js';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
 /**
@@ -24,7 +25,7 @@ export function LanguageSwitcher({ className = '', onNavigate }) {
         return (
           <span key={code} className="flex items-center">
             {index > 0 && (
-              <span aria-hidden="true" className="mx-1 text-ink-500">
+              <span aria-hidden="true" className="mx-1 text-rule-strong">
                 /
               </span>
             )}
@@ -36,8 +37,8 @@ export function LanguageSwitcher({ className = '', onNavigate }) {
                 setPreferredLanguage(code);
                 onNavigate?.();
               }}
-              className={`label flex min-h-[44px] items-center px-2 py-3 transition-colors duration-200 ${
-                activo ? 'text-accent-300' : 'text-silver-400 hover:text-silver-100'
+              className={`flex min-h-[44px] items-center px-2 text-sm transition-colors duration-200 ${
+                activo ? 'font-semibold text-type' : 'text-type-soft hover:text-accent-700'
               }`}
             >
               {LANGUAGES[code].short}
@@ -57,12 +58,5 @@ export function LanguageSwitcher({ className = '', onNavigate }) {
  * portada en vez de a la página equivalente.
  */
 function equivalentPath(code, actual = '/') {
-  const sinPrefijo = stripPrefix(actual);
-  const destino = LANGUAGES[code];
-
-  // El aviso de privacidad tiene nombre propio en cada idioma.
-  const esPrivacidad = Object.values(LANGUAGES).some(
-    (lang) => stripPrefix(lang.routes.privacy) === sinPrefijo,
-  );
-  return esPrivacidad ? destino.routes.privacy : destino.routes.home;
+  return resolvePath(actual)?.paths[code] ?? LANGUAGES[code].routes.home;
 }

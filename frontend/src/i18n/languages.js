@@ -7,6 +7,8 @@
  * cambia de idioma sin cambiar de dirección solo puede indexarse una vez.
  */
 
+import { pathFor } from './pages.js';
+
 export const DEFAULT_LANGUAGE = 'es';
 
 export const LANGUAGES = {
@@ -17,7 +19,13 @@ export const LANGUAGES = {
     htmlLang: 'es',
     ogLocale: 'es_LA',
     prefix: '',
-    routes: { home: '/', privacy: '/privacidad' },
+    routes: { home: pathFor('home', 'es'), privacy: pathFor('privacy', 'es') },
+    /* Se ofrece a quien llega en el otro idioma, escrito en el suyo. */
+    hint: {
+      text: 'Esta página también está en español.',
+      action: 'Ver en español',
+      dismiss: 'Cerrar',
+    },
   },
   en: {
     code: 'en',
@@ -26,7 +34,12 @@ export const LANGUAGES = {
     htmlLang: 'en',
     ogLocale: 'en_US',
     prefix: '/en',
-    routes: { home: '/en', privacy: '/en/privacy' },
+    routes: { home: pathFor('home', 'en'), privacy: pathFor('privacy', 'en') },
+    hint: {
+      text: 'This page is also available in English.',
+      action: 'View in English',
+      dismiss: 'Close',
+    },
   },
 };
 
@@ -42,14 +55,6 @@ export function languageFromPath(pathname = '/') {
         pathname.startsWith(`${LANGUAGES[code].prefix}/`),
     );
   return match || DEFAULT_LANGUAGE;
-}
-
-/** Quita el prefijo de idioma, para saber qué página es con independencia del idioma. */
-export function stripPrefix(pathname = '/') {
-  const { prefix } = LANGUAGES[languageFromPath(pathname)];
-  if (!prefix) return pathname;
-  const rest = pathname.slice(prefix.length);
-  return rest || '/';
 }
 
 /**

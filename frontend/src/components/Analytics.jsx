@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 import { cargarPixel } from '../lib/tiktok-pixel.js';
+import { startVisits } from '../lib/visits.js';
 
 /**
  * Carga la medición del sitio público.
@@ -11,6 +12,7 @@ import { cargarPixel } from '../lib/tiktok-pixel.js';
 export function Analytics() {
   useEffect(() => {
     cargarPixel();
+    startVisits();
   }, []);
 
   return null;
