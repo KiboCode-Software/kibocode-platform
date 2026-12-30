@@ -1,6 +1,6 @@
 # KiboCode — frontend
 
-React 18 + Vite 6 + Tailwind 4. Contiene el sitio público, claro, y la
+Preact (con la API de React) + Vite 6 + Tailwind 4. Contiene el sitio público, claro, y la
 plataforma interna, oscura (clase `.plataforma`). No se enlazan entre sí.
 
 ## Arrancar

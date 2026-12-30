@@ -20,6 +20,12 @@ export const LANGUAGES = {
     ogLocale: 'es_LA',
     prefix: '',
     routes: { home: pathFor('home', 'es'), privacy: pathFor('privacy', 'es') },
+    /* Se ofrece a quien llega en el otro idioma, escrito en el suyo. */
+    hint: {
+      text: 'Esta página también está en español.',
+      action: 'Ver en español',
+      dismiss: 'Cerrar',
+    },
   },
   en: {
     code: 'en',
@@ -29,6 +35,11 @@ export const LANGUAGES = {
     ogLocale: 'en_US',
     prefix: '/en',
     routes: { home: pathFor('home', 'en'), privacy: pathFor('privacy', 'en') },
+    hint: {
+      text: 'This page is also available in English.',
+      action: 'View in English',
+      dismiss: 'Close',
+    },
   },
 };
 

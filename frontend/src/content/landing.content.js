@@ -31,13 +31,6 @@ export const uiContent = {
   home: 'Inicio',
 };
 
-/* Se ofrece a quien llega en el otro idioma, escrito en el suyo. */
-export const languageHint = {
-  text: 'Esta página también está en español.',
-  action: 'Ver en español',
-  dismiss: 'Cerrar',
-};
-
 export const footerContent = {
   tagline: 'Software a medida para empresas. Desde Colombia, en remoto para cualquier país.',
   projects: 'Proyectos',

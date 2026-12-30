@@ -1,7 +1,8 @@
-import React from 'react';
-import { renderToString } from 'react-dom/server';
+import { renderToString } from 'preact-render-to-string';
 
 import App from './App.jsx';
+import { getContent } from './content/index.js';
+import { languageFromPath } from './i18n/languages.js';
 
 /**
  * Punto de entrada del pre-renderizado.
@@ -11,5 +12,5 @@ import App from './App.jsx';
  * JavaScript. El resultado se hidrata en el navegador.
  */
 export function render(path) {
-  return renderToString(<App initialPath={path} />);
+  return renderToString(<App initialPath={path} content={getContent(languageFromPath(path))} />);
 }

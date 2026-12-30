@@ -14,13 +14,16 @@
 
 /* Tipografías servidas desde el propio sitio: ni una petición a terceros
    antes de pintar, y Google Fonts no recibe la IP de quien nos visita.
+   El archivo de Archivo está recortado a lo que se usa (pesos 400 a 600, ancho
+   100 a 112): para algo fuera de ahí hay que volver a generarlo. Los archivos
+   se guardan un año en caché, así que un cambio lleva nombre nuevo.
    Archivo e IBM Plex Mono tienen licencia SIL Open Font (OFL 1.1). */
 @font-face {
   font-family: 'Archivo';
-  font-weight: 300 800;
-  font-stretch: 75% 125%;
+  font-weight: 400 600;
+  font-stretch: 100% 112%;
   font-display: swap;
-  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  src: url('/fonts/archivo-latin-v2.woff2') format('woff2');
 }
 
 @font-face {

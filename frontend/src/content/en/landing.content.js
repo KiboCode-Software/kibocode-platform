@@ -32,13 +32,6 @@ export const uiContent = {
   home: 'Home',
 };
 
-/* Offered to visitors who arrive in the other language, written in theirs. */
-export const languageHint = {
-  text: 'This page is also available in English.',
-  action: 'View in English',
-  dismiss: 'Close',
-};
-
 export const footerContent = {
   tagline: 'Custom software for companies. Based in Colombia, working remotely with any country.',
   projects: 'Projects',

@@ -21,7 +21,7 @@ const PlatformPage = lazy(() =>
   import('./pages/PlatformPage.jsx').then((module) => ({ default: module.PlatformPage })),
 );
 
-export default function App({ initialPath }) {
+export default function App({ initialPath, content }) {
   const path = useRoute(initialPath);
 
   // La plataforma interna no se traduce ni se mide: es una herramienta de
@@ -37,7 +37,7 @@ export default function App({ initialPath }) {
   }
 
   return (
-    <LanguageProvider language={languageFromPath(path)} path={path}>
+    <LanguageProvider language={languageFromPath(path)} path={path} content={content}>
       <Analytics />
       <Page page={resolvePath(path)} />
     </LanguageProvider>

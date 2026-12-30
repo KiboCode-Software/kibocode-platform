@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 
-import { getContent } from '../../content/index.js';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
-import { detectBrowserLanguage } from '../../i18n/languages.js';
+import { LANGUAGES, detectBrowserLanguage } from '../../i18n/languages.js';
 import { pathFor, resolvePath } from '../../i18n/pages.js';
 import { getPreferredLanguage, setPreferredLanguage } from '../../i18n/preferredLanguage.js';
 
@@ -26,7 +25,7 @@ export function LanguageHint() {
   const page = resolvePath(path);
   if (!suggested || !page?.paths[suggested]) return null;
 
-  const { text, action, dismiss } = getContent(suggested).languageHint;
+  const { text, action, dismiss } = LANGUAGES[suggested].hint;
 
   return (
     <aside

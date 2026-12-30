@@ -5,7 +5,7 @@ responsabilidades separadas por carpeta.
 
 ```
 .
-├── frontend/   React + Vite + Tailwind
+├── frontend/   Preact + Vite + Tailwind
 │               ├── landing pública      (/)
 │               ├── aviso de privacidad  (/privacidad)
 │               └── plataforma interna   (/plataforma)

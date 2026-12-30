@@ -39,9 +39,15 @@ async function main() {
     throw new Error('No se encontró <div id="root"></div> en dist/index.html');
   }
 
+  const manifest = JSON.parse(await readFile(join(DIST, '.vite/manifest.json'), 'utf8'));
+  const contentFile = {
+    es: manifest['src/content/es.js'].file,
+    en: manifest['src/content/en/index.js'].file,
+  };
+
   for (const page of seo.pages) {
     // Con función y no con texto: `replace` interpreta los `$` del contenido.
-    const html = withHead(template, page).replace(
+    const html = withHead(template, page, contentFile[page.lang]).replace(
       EMPTY_ROOT,
       () => `<div id="root">${render(page.path)}</div>`,
     );
@@ -67,19 +73,22 @@ async function main() {
     console.log(`  sin contenido    → dist/${file}`);
   }
 
+  await rm(join(DIST, '.vite'), { recursive: true, force: true });
   await rm(SSR_DIST, { recursive: true, force: true });
 }
 
 const setTitle = (html, title) =>
   html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(title)}</title>`);
 
-function withHead(template, page) {
+function withHead(template, page, contentFile) {
   const { htmlLang, ogLocale } = LANGUAGES[page.lang];
   const url = absolute(page.path);
   const image = absolute(page.image.url);
   const siblings = seo.pages.filter((otra) => otra.key === page.key);
 
   const tags = [
+    // Los textos del idioma, a la vez que el código y no después.
+    `<link rel="modulepreload" crossorigin href="/${contentFile}">`,
     meta('name', 'description', page.description),
     meta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1'),
     `<link rel="canonical" href="${url}">`,
