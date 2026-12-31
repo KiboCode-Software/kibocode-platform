@@ -6,6 +6,7 @@
  * comprobar. Nada de cifras de resultados hasta tener clientes que las avalen.
  */
 export { projects, projectPage } from './projects.content.js';
+export { demos, demosContent } from './demos.content.js';
 export { calculatorContent } from './calculator.content.js';
 export { services, servicePage, servicesPage } from './services.content.js';
 export { guides, guidesPage } from './guides.content.js';

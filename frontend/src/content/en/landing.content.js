@@ -5,6 +5,7 @@
  * structure and every factual claim.
  */
 export { projects, projectPage } from './projects.content.js';
+export { demos, demosContent } from './demos.content.js';
 export { calculatorContent } from './calculator.content.js';
 export { services, servicePage, servicesPage } from './services.content.js';
 
